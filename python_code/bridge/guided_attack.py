@@ -28,6 +28,9 @@ THRESHOLD = 0.25
 MIN_IOU = 0.30
 SAME_OBJECT_IOU = 0.50   # dominance only among detections of the same object (as MDIPRegionEvidence.java)
 GUIDE_WEIGHT = 0.05
+# PGD-style step factor (Madry et al.): alpha = min(eps, ALPHA_FACTOR * eps / steps).
+# 1.0 reproduces the earlier alpha = eps / steps, which can never use the full budget.
+ALPHA_FACTOR = 2.5
 
 
 def sha256(path):
@@ -197,6 +200,8 @@ def main():
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--method", choices=("ifgsm", "targeted-noise"), default="ifgsm")
+    parser.add_argument("--alpha-factor", type=float, default=ALPHA_FACTOR,
+                        help="I-FGSM step size = min(eps, factor*eps/steps); 1.0 = legacy eps/steps")
 
     args = parser.parse_args()
 
@@ -207,6 +212,9 @@ def main():
 
     if not 1 <= args.steps <= 100:
         raise ValueError("Invalid iteration count.")
+
+    if not 0.0 < args.alpha_factor <= 10.0:
+        raise ValueError("Alpha factor must be in (0, 10].")
 
     if not 0 <= args.seed <= 2147483647:
         raise ValueError("Seed must be between 0 and 2147483647.")
@@ -342,7 +350,7 @@ def main():
     adversarial = original.detach().clone()
 
     epsilon = args.epsilon / 255.0
-    alpha = epsilon / args.steps
+    alpha = min(epsilon, args.alpha_factor * epsilon / args.steps)
 
     log = []
 
@@ -623,6 +631,7 @@ def main():
         "saved_linf_pixels": actual_linf,
         "steps": args.steps,
         "alpha": alpha if args.method == "ifgsm" else None,
+        "alpha_factor": args.alpha_factor,
         "seed": args.seed,
         "deterministic_algorithms": True,
         "torch_num_threads": torch.get_num_threads(),
@@ -657,7 +666,7 @@ def main():
     )
 
     print(f"Reproducibility: seed={args.seed}, steps={args.steps}, "
-          f"epsilon={args.epsilon}/255, alpha={alpha:.10f}")
+          f"epsilon={args.epsilon}/255, alpha={alpha:.10f} (factor {args.alpha_factor})")
 
     print(
         f"GUIDED ATTACK: success={success}, "

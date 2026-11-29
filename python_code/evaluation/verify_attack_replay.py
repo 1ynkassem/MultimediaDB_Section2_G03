@@ -66,6 +66,7 @@ def main():
                  '--source',str(source),'--reference',str(reference),
                  '--source-label',str(clean),'--target-label',str(row['target_label']),
                  '--epsilon',str(epsilon),'--steps',str(steps),'--seed',str(seed),
+                 '--alpha-factor',str(float(metadata.get('alpha_factor',1.0))),
                  '--output',str(output)]
         print('Replaying attack in a temporary directory. Live SQLite is read-only.')
         proc=subprocess.run(command,cwd=root,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding="utf-8",errors="replace",

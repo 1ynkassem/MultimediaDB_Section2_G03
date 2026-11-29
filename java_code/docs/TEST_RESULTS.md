@@ -20,13 +20,13 @@ Independent checks of the patched sources (Linux, Python 3.13.5, OpenJDK 21):
 | Java compilation (`--release 17`) | PASS |
 | Six Java unit suites | 113 individual checks passed |
 | Static pristine-package validation | 11 passed, 1 pending development submission check, no failures |
-| SQLite integrity and foreign keys | PASS; empty database; database bytes unchanged |
+| SQLite integrity and foreign keys | PASS; database bytes unchanged (empty at the time of this patch; the final commit adds the validated experiment) |
 | Full Windows rerun, Java/SQLite and live YOLO integrations | NOT VERIFIED here; the 27 skipped tests require JDBC and/or Ultralytics |
 
 Maven Central was not reachable in this execution environment; the pinned Windows dependency
 installation and interactive GUI workflows must be retested on the student's laptop. Do not interpret
 this as a guarantee that all 102 tests pass on Windows. Existing algorithms, model weights, GUI
-layout and database schema are unchanged. No experimental images or fabricated results are included.
+layout and database schema are unchanged. At the time of this patch no experimental images were included; the final commit adds the validated experiment (33 images in `mdip.sqlite`, 6 exported images in `images/`), none of it fabricated.
 
 ---
 
