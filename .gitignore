@@ -1,0 +1,65 @@
+# ---- MDIP repository (java_code/, python_code/, images/, report.pdf, 45sec_video.mp4)
+# Python environments and caches
+python_code/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Java / Maven / IntelliJ build artefacts and local settings
+java_code/target/
+target/
+*.class
+out/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+*.iws
+
+# Database backups and SQLite side files (the initialised mdip.sqlite itself IS committed)
+java_code/database/*.backup*.sqlite
+java_code/database/mdip.before_*.sqlite
+java_code/database/*.sqlite-journal
+java_code/database/*.sqlite-wal
+java_code/database/*.sqlite-shm
+
+# Stored images, temporary test photos and intermediate experiment outputs (regenerable)
+java_code/database/image_store/
+java_code/database/gui_prepared/
+java_code/database/clean_controls/
+java_code/database/qa_holdout/
+java_code/results/*
+!java_code/results/.gitkeep
+python_code/results/*
+!python_code/results/.gitkeep
+
+# Local machine configuration, credentials and obsolete patches
+.env
+*.env
+*.local
+*.pem
+*.key
+credentials*.json
+*.patch
+*.orig
+*.rej
+.DS_Store
+Thumbs.db
+
+# NOT ignored on purpose: java_code/src, python_code sources, python_code/requirements.txt,
+# python_code/models/yolov8n.pt (6.3 MB, below GitHub's 100 MB limit: no Git LFS needed),
+# java_code/database/mdip.sqlite (empty initialised schema), images/ (submission images),
+# report.pdf and 45sec_video.mp4. images/.gitkeep keeps the empty folder in Git.
+
+# Preserve completed MDIP experimental evidence
+!java_code/database/image_store/
+!java_code/database/image_store/**
+!java_code/database/gui_prepared/
+!java_code/database/gui_prepared/**
+!java_code/results/
+!java_code/results/**
+!python_code/results/
+!python_code/results/**
+

@@ -1,0 +1,7 @@
+{
+  "result_image_id": 25,
+  "selected_filter": "median_k5.png",
+  "verified_recovery": true,
+  "evidence": "filter=median_k5.png; bear 0.8478; dog 0.0000; dominant bear 0.8478; attack TARGETED_SUCCESS; region rule RECOVERED",
+  "decided_utc": "2026-11-28T23:47:25.503643400Z"
+}

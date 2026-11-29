@@ -1,0 +1,9 @@
+filter,family,kernel,sigma,eligible_experiments,successful_recoveries,recovery_rate,mean_psnr_db,sd_psnr_db,mean_ssim,sd_ssim,mean_runtime_ms,sd_runtime_ms,sample
+bilateral_k5.png,bilateral,5x5,space=2;color=30,2,0,0.0,39.983843,,0.976714,,205.3605,,DESCRIPTIVE_SMALL_SAMPLE
+gaussian_k3_s0.70.png,gaussian,3x3,0.70,2,0,0.0,37.276406,,0.978073,,62.3305,,DESCRIPTIVE_SMALL_SAMPLE
+gaussian_k3_s1.20.png,gaussian,3x3,1.20,2,0,0.0,34.760421,,0.970759,,56.53,,DESCRIPTIVE_SMALL_SAMPLE
+gaussian_k5_s0.70.png,gaussian,5x5,0.70,2,0,0.0,36.805083,,0.977059,,75.5245,,DESCRIPTIVE_SMALL_SAMPLE
+gaussian_k5_s1.20.png,gaussian,5x5,1.20,2,0,0.0,32.162257,,0.952929,,81.5325,,DESCRIPTIVE_SMALL_SAMPLE
+median_k3.png,median,3x3,,2,0,0.0,37.486112,,0.974558,,157.714,,DESCRIPTIVE_SMALL_SAMPLE
+median_k5.png,median,5x5,,2,2,1.0,32.112437,,0.938334,,493.6445,,DESCRIPTIVE_SMALL_SAMPLE
+median_k7.png,median,7x7,,2,2,1.0,29.12789,,0.890766,,1047.7505,,DESCRIPTIVE_SMALL_SAMPLE

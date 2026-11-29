@@ -1,0 +1,3 @@
+10 pair(s), 20 attempt(s). Rates use completed attempts as denominator.
+ifgsm: 6/10 verified targeted successes, 2 unintended, 2 unsuccessful, 0 invalid, 0 errors; mean PSNR 45.2351 dB, SSIM 0.9804, L-inf 4.0, runtime 3672.03 ms
+targeted-noise: 0/10 verified targeted successes, 0 unintended, 10 unsuccessful, 0 invalid, 0 errors; mean PSNR 39.9067 dB, SSIM 0.9314, L-inf 4.0, runtime 2924.87 ms

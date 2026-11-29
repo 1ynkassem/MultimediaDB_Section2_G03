@@ -1,0 +1,12 @@
+# Recommended Python 3.11 CPU-compatible baseline; validate using SETUP below.
+# Original environment versions are preserved in python_environment_freeze.txt.
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.3.70
+numpy==1.26.4
+opencv-python==4.10.0.84
+scikit-image==0.24.0
+Pillow==11.1.0
+matplotlib==3.10.0
+pandas==2.2.3
+requests==2.32.3

@@ -1,0 +1,3 @@
+method,attempts,completed,targeted_success,unintended_misclassification,unsuccessful_perturbation,invalid_attack,processing_error,verified_success_rate_completed,mean_target_confidence,mean_linf,mean_psnr_db,mean_ssim,mean_runtime_ms
+ifgsm,10,10,6,2,2,0,0,0.6,0.6663,4.0,45.2351,0.9804,3672.03
+targeted-noise,10,10,0,0,10,0,0,0.0,0.0,4.0,39.9067,0.9314,2924.87

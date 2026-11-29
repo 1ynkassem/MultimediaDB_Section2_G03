@@ -1,0 +1,19 @@
+split,metric,value,denominator
+test,TP,0,count
+test,TN,0,count
+test,FP,0,count
+test,FN,0,count
+test,positive_abstentions,1,count
+test,negative_abstentions,8,count
+test,processing_errors,0,count
+test,decisive_precision,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+test,decisive_recall,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+test,decisive_f1,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+test,decisive_specificity,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+test,decisive_accuracy,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+test,overall_recall,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+test,overall_specificity,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+test,overall_accuracy,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+test,overall_coverage,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+test,overall_inconclusive_rate,1.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+test,overall_error_rate,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"

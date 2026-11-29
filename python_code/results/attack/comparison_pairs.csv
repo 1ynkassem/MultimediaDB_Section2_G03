@@ -1,0 +1,11 @@
+source,reference,source_label,target_label
+java_code/database/image_store/e8008fa1-43f7-405c-a39f-7a862df789d5.png,java_code/database/image_store/7eda587f-85b4-480d-b179-555828cf51aa.png,cat,dog
+java_code/database/image_store/bf13b0a9-abe1-48d1-80bb-0a7b01304265.png,java_code/database/image_store/e8008fa1-43f7-405c-a39f-7a862df789d5.png,car,cat
+java_code/database/image_store/7eda587f-85b4-480d-b179-555828cf51aa.png,java_code/database/image_store/b18abb05-19ef-43c0-8e54-c7c3e9969188.png,dog,horse
+java_code/database/image_store/b18abb05-19ef-43c0-8e54-c7c3e9969188.png,java_code/database/image_store/f9c8a610-5201-401e-a4f9-14abe5db919a.png,horse,bear
+java_code/database/image_store/2eadbd9a-d435-43ce-8e0f-65eeb60cd73c.png,java_code/database/image_store/b18abb05-19ef-43c0-8e54-c7c3e9969188.png,dog,horse
+java_code/database/image_store/c6799f4a-3974-45bb-a25b-f2b37201364e.png,java_code/database/image_store/b18abb05-19ef-43c0-8e54-c7c3e9969188.png,dog,horse
+java_code/database/image_store/6e7d46da-3256-4a71-bcd5-4c8b0340c83f.png,java_code/database/image_store/7eda587f-85b4-480d-b179-555828cf51aa.png,cat,dog
+java_code/database/image_store/a4982e3c-c2dd-4e14-ab53-930e8703c787.png,java_code/database/image_store/7eda587f-85b4-480d-b179-555828cf51aa.png,cat,dog
+java_code/database/image_store/c8ffc92a-5de8-4d7d-86b0-ff705ca4dcff.png,java_code/database/image_store/b18abb05-19ef-43c0-8e54-c7c3e9969188.png,dog,horse
+java_code/database/image_store/a7773a3d-59ac-4f02-80cf-054e932da867.png,java_code/database/image_store/7eda587f-85b4-480d-b179-555828cf51aa.png,cat,dog

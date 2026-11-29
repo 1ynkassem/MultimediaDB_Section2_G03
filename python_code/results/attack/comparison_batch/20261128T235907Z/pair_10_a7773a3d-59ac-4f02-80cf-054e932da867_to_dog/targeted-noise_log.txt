@@ -1,0 +1,5 @@
+Reproducibility: seed=42, steps=10, epsilon=4/255, alpha=0.0015686275
+GUIDED ATTACK: success=False, source_after=0.7281, target_after=0.0000
+Saved L-inf: 4/255 (budget 4/255)
+PSNR: 39.98 dB; SSIM: 0.9348965726691847
+Output: C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\python_code\results\attack\comparison_batch\20261128T235907Z\pair_10_a7773a3d-59ac-4f02-80cf-054e932da867_to_dog\targeted-noise\poisoned.png

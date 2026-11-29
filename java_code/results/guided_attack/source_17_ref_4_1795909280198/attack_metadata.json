@@ -1,0 +1,66 @@
+{
+  "method": "ifgsm",
+  "source_label": "bear",
+  "target_label": "dog",
+  "source_confidence_before": 0.9610633850097656,
+  "reference_target_confidence": 0.8958895206451416,
+  "source_confidence_after": 0.9369766116142273,
+  "target_confidence_after": 0.0,
+  "success": false,
+  "attack_outcome": "UNSUCCESSFUL_PERTURBATION",
+  "actual_label": "bear",
+  "actual_confidence": 0.9369766116142273,
+  "epsilon_pixels": 2,
+  "saved_linf_pixels": 2,
+  "steps": 1,
+  "alpha": 0.00784313725490196,
+  "seed": 42,
+  "deterministic_algorithms": true,
+  "torch_num_threads": 8,
+  "python_version": "3.11.9",
+  "numpy_version": "1.26.4",
+  "torch_version": "2.5.1+cpu",
+  "poisoned_sha256": "9c0b285a57ec8527669b719cc1c1635854011f3a55f8001dcb83e85445525c48",
+  "guide_weight": 0.05,
+  "guide_method": "MSE between target-class YOLO score vectors across prediction anchors",
+  "source_sha256": "23e7c85432673b4048648cd9be60b727ad9bcc9a9ca993bada87c238ee696b0a",
+  "reference_sha256": "3f06f4e529f8b6150788a31f721128e319f68df70e2d10e2c6266fda74e30564",
+  "reference_640_sha256": "5295d0faa8c00edeea25ccacfa9b227647a2ea9804d46613595d29671eee5710",
+  "reference_letterbox": {
+    "original_width": 640,
+    "original_height": 640,
+    "scale": 1.0,
+    "pad_x": 0,
+    "pad_y": 0
+  },
+  "reference_bbox_640": [
+    82.11932373046875,
+    143.95684814453125,
+    541.4638061523438,
+    529.2379150390625
+  ],
+  "reference_bbox_original": [
+    82.11932373046875,
+    143.95684814453125,
+    541.4638061523438,
+    529.2379150390625
+  ],
+  "saved_image_shape": [
+    640,
+    640,
+    3
+  ],
+  "model_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "psnr_db": 42.112276171752924,
+  "psnr_is_infinite": false,
+  "ssim": 0.9600984623395595,
+  "runtime_ms": 2320.4,
+  "step_log": [
+    {
+      "step": 1,
+      "source_raw": 0.9610633850097656,
+      "target_raw": 3.1964084428182105e-06,
+      "guide_loss": 0.0007088163401931524
+    }
+  ]
+}

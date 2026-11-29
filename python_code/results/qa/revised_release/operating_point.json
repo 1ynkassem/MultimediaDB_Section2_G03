@@ -1,0 +1,24 @@
+{
+  "criterion": "maximum recovery rate on the common cohort; ties broken by maximum mean SSIM to the clean original (gentlest filter that still removes the attack). The Pareto front lists every configuration not dominated in (recovery rate, mean SSIM).",
+  "selected": {
+    "filter": "median_k5.png",
+    "family": "median",
+    "kernel": "5x5",
+    "sigma": "",
+    "cohort_size": 2,
+    "successful_recoveries": 2,
+    "recovery_rate": 1.0,
+    "mean_ssim": 0.938334,
+    "mean_psnr_db": 32.112437
+  },
+  "pareto_front": [
+    "gaussian_k3_s0.70.png",
+    "median_k5.png"
+  ],
+  "common_cohort_images": [
+    15,
+    24
+  ],
+  "sample": "DESCRIPTIVE_SMALL_SAMPLE",
+  "note": "Descriptive result on a small development set; validate on held-out cases before generalising."
+}

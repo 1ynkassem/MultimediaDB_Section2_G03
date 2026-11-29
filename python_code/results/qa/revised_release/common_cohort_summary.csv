@@ -1,0 +1,9 @@
+filter,family,kernel,sigma,cohort_size,successful_recoveries,recovery_rate,mean_ssim,mean_psnr_db
+bilateral_k5.png,bilateral,5x5,space=2;color=30,2,0,0.0,0.976714,39.983843
+gaussian_k3_s0.70.png,gaussian,3x3,0.70,2,0,0.0,0.978073,37.276406
+gaussian_k3_s1.20.png,gaussian,3x3,1.20,2,0,0.0,0.970759,34.760421
+gaussian_k5_s0.70.png,gaussian,5x5,0.70,2,0,0.0,0.977059,36.805083
+gaussian_k5_s1.20.png,gaussian,5x5,1.20,2,0,0.0,0.952929,32.162257
+median_k3.png,median,3x3,,2,0,0.0,0.974558,37.486112
+median_k5.png,median,5x5,,2,2,1.0,0.938334,32.112437
+median_k7.png,median,7x7,,2,2,1.0,0.890766,29.12789

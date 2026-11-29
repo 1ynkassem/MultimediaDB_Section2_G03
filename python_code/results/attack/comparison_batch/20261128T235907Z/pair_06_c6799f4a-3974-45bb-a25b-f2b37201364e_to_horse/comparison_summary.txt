@@ -1,0 +1,3 @@
+targeted-noise: outcome UNSUCCESSFUL_PERTURBATION; actual region label dog (0.6929524540901184); target confidence 0; L-inf 4/255; PSNR 39.898657094818645 dB; SSIM 0.9214817095737636; runtime 2697.7 ms
+ifgsm: outcome TARGETED_SUCCESS; actual region label horse (0.9612130522727966); target confidence 0.9612130522727966; L-inf 4/255; PSNR 45.307139652507985 dB; SSIM 0.9782421457111852; runtime 3659.3 ms
+Verdict for this pair: I-FGSM reached a verified targeted flip under the same budget; the noise baseline did not. One pair is not representative; aggregate several pairs with run_comparison_batch.py.

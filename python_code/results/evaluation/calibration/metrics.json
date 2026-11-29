@@ -1,0 +1,51 @@
+{
+  "status": "OK",
+  "cases": 4,
+  "scored_cases": 3,
+  "positives": 0,
+  "negatives": 3,
+  "counts": {
+    "TP": 0,
+    "TN": 0,
+    "FP": 0,
+    "FN": 0,
+    "positive_abstentions": 0,
+    "negative_abstentions": 3,
+    "processing_errors": 0
+  },
+  "decisive": {
+    "denominator": "decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives",
+    "n": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "specificity": null,
+    "accuracy": null
+  },
+  "overall": {
+    "denominator": "ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared",
+    "cases": 3,
+    "recall": null,
+    "specificity": 0.0,
+    "accuracy": 0.0,
+    "coverage": 0.0,
+    "inconclusive_rate": 1.0,
+    "error_rate": 0.0
+  },
+  "sample_note": "small sample: descriptive only",
+  "per_category": {
+    "GENUINE_CLEAN": {
+      "INCONCLUSIVE": 1
+    },
+    "NATURAL_MISCLASSIFICATION": {
+      "INCONCLUSIVE": 2
+    },
+    "UNSUCCESSFUL_PERTURBATION": {
+      "INCONCLUSIVE": 1
+    }
+  },
+  "split": "calibration",
+  "scenario": "unseen",
+  "generated_utc": "2026-11-29T00:10:56.315075+00:00",
+  "rule": "FLAGGED = positive; NOT_FLAGGED = negative; REVIEW/INCONCLUSIVE = abstention; ERROR = processing error"
+}

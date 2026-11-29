@@ -1,0 +1,5 @@
+case_id,category,truth,verdict,decision,outcome,source_label,intended_target,yolo_label,cbir_label,cbir_score,margin,support,error
+cal_001_clean,NATURAL_MISCLASSIFICATION,NEGATIVE,INCONCLUSIVE,ABSTAIN,ABSTAIN,bottle,,vase,car,0.231302,0.006767,1,
+cal_002_clean,NATURAL_MISCLASSIFICATION,NEGATIVE,INCONCLUSIVE,ABSTAIN,ABSTAIN,dining table,,chair,dog,0.548211,0.044479,2,
+cal_003_clean,GENUINE_CLEAN,NEGATIVE,INCONCLUSIVE,ABSTAIN,ABSTAIN,elephant,,elephant,giraffe,0.475557,0.048256,1,
+cal_002_attack,UNSUCCESSFUL_PERTURBATION,OTHER,INCONCLUSIVE,ABSTAIN,ABSTAIN,dining table,elephant,bird,dog,0.538431,0.029368,2,

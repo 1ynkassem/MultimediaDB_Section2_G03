@@ -1,0 +1,26 @@
+split,category,file,sha256
+gallery,bear,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\bear\image_17.png,23e7c85432673b4048648cd9be60b727ad9bcc9a9ca993bada87c238ee696b0a
+gallery,bear,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\bear\image_23.png,d163b39bc5291583855816b8986ca9aaa6e5e2a4def2cb39c00e89abb903b7af
+gallery,car,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\car\image_3.png,e579bde284e25fba389d16514a5e0f6b64a670a3d796795e1c5911f8dd3d117a
+gallery,cat,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\cat\image_10.png,e4ed3b852a3696462c7af67fa97c9ead282c20e5f5832e2047812811648a4e8d
+gallery,cat,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\cat\image_12.png,4a49733dd756e3af77e8bf68a6f3d40b4bb92c23b45471b4d04f0af34b2b60ed
+gallery,cat,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\cat\image_13.png,2b5d31ba1a0e3f924df19fd7ea68264faa236c324868f06cf3c885333017ba32
+gallery,cat,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\cat\image_2.png,c31a9e450de55cbb0981eaaf5f999b7d459ec957d34026ab7d50083d8588088f
+gallery,cat,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\cat\image_9.png,347d8ec71d5dba2f0ed566e4b3236c20abdff7253feeca91af84af4182fd07c5
+gallery,dog,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\dog\image_11.png,03637c3fdcb1372232ab8430cad8e0204e843faf41a376a627d0aff73265f9fb
+gallery,dog,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\dog\image_14.png,077b625d311031aa527441f27d25630bfd3a4933e250ff8d866528cddcd09c86
+gallery,dog,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\dog\image_4.png,3f06f4e529f8b6150788a31f721128e319f68df70e2d10e2c6266fda74e30564
+gallery,dog,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\dog\image_6.png,6797f7ef2ec18d1b875dfe2a8e0e3bba3eb8ac528d3a437c727c28961502653f
+gallery,dog,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\dog\image_8.png,2a06ad8b50158ab92cbc4bab73c3c601dbaadbab4ee248391fe44b1704dbf768
+gallery,horse,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\gallery\horse\image_5.png,bc928cdd1d04af0443a1bbdc24efdbad94bf54874666e7999aa4ba2e0e72af3e
+calibration,bottle,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\calibration\bottle\images (9).jpg,ac15510048e3b0122e993a184c8da19ff8b4166021991b0afe88a975b9273cd2
+calibration,dining table,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\calibration\dining table\images (8).jpg,06b63b91612891407178c56bd2383cc99b3285c74c8022906f7a8ea995520467
+calibration,elephant,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\calibration\elephant\images (11).jpg,e97092a71e1b3128ab7ce6b46fb9ede54e47de1996e994f12122641130b94bb4
+test,bird,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\bird\images (3).jpg,1fc180d2c856988d21333fe86aea1f2eeff222924670a9060b5723c3ef30b34d
+test,bird,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\bird\images (4).jpg,b11c1eab3d7c6280cf3ad180cbb309871010cbbd159d1c0d8a7992c30185f6c7
+test,dining table,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\dining table\images (7).jpg,22feac5f7596b727e531901e3209067f7d509b4ffa0c5318eacecfcf43cf8ccb
+test,dog,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\dog\images (18).jpg,1eab7c2ea0b025ea8982689e68767ee4e57f98703416a625f55407205d90bc2f
+test,giraffe,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\giraffe\images (6).jpg,4db0d468b2e76821844a664b31a1f83f31bc3dac5e6e20b4d78960847e88b7da
+test,sheep,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\sheep\images (19).jpg,74cac9d1cdce80e1afb9371366f50aa5088eeb65be542fc9e89a3389b7c4b727
+test,zebra,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\zebra\images (16).jpg,c86eef646fcd2fd877fcec341bf13b8d47d5ffbe19a24db9c019f2baf4568a4c
+test,zebra,C:\Users\lynnk\Desktop\MDIP_EVAL_READY\test\zebra\images.jpg,417dcfe0cb3c7071e3db1b21deec5848d44644d15454392709e77309a3530bc0

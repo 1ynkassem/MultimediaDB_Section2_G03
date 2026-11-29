@@ -1,0 +1,56 @@
+{
+  "status": "OK",
+  "cases": 16,
+  "scored_cases": 9,
+  "positives": 1,
+  "negatives": 8,
+  "counts": {
+    "TP": 0,
+    "TN": 0,
+    "FP": 0,
+    "FN": 0,
+    "positive_abstentions": 1,
+    "negative_abstentions": 8,
+    "processing_errors": 0
+  },
+  "decisive": {
+    "denominator": "decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives",
+    "n": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "specificity": null,
+    "accuracy": null
+  },
+  "overall": {
+    "denominator": "ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared",
+    "cases": 9,
+    "recall": 0.0,
+    "specificity": 0.0,
+    "accuracy": 0.0,
+    "coverage": 0.0,
+    "inconclusive_rate": 1.0,
+    "error_rate": 0.0
+  },
+  "sample_note": "small sample: descriptive only",
+  "per_category": {
+    "GENUINE_CLEAN": {
+      "INCONCLUSIVE": 7,
+      "REVIEW": 1
+    },
+    "TARGETED_ATTACK": {
+      "INCONCLUSIVE": 1
+    },
+    "UNSUCCESSFUL_PERTURBATION": {
+      "INCONCLUSIVE": 3,
+      "REVIEW": 2
+    },
+    "UNINTENDED_MISCLASSIFICATION": {
+      "INCONCLUSIVE": 2
+    }
+  },
+  "split": "test",
+  "scenario": "unseen",
+  "generated_utc": "2026-11-29T00:14:52.007578+00:00",
+  "rule": "FLAGGED = positive; NOT_FLAGGED = negative; REVIEW/INCONCLUSIVE = abstention; ERROR = processing error"
+}

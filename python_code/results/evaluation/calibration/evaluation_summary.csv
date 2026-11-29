@@ -1,0 +1,19 @@
+split,metric,value,denominator
+calibration,TP,0,count
+calibration,TN,0,count
+calibration,FP,0,count
+calibration,FN,0,count
+calibration,positive_abstentions,0,count
+calibration,negative_abstentions,3,count
+calibration,processing_errors,0,count
+calibration,decisive_precision,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+calibration,decisive_recall,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+calibration,decisive_f1,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+calibration,decisive_specificity,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+calibration,decisive_accuracy,,decisive verdicts only (FLAGGED or NOT_FLAGGED) among positives and negatives
+calibration,overall_recall,,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+calibration,overall_specificity,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+calibration,overall_accuracy,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+calibration,overall_coverage,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+calibration,overall_inconclusive_rate,1.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"
+calibration,overall_error_rate,0.0,"ALL positives / negatives; REVIEW, INCONCLUSIVE and ERROR count as not detected / not cleared"

@@ -1,0 +1,3 @@
+targeted-noise: outcome UNSUCCESSFUL_PERTURBATION; actual region label car (0.731514573097229); target confidence 0; L-inf 4/255; PSNR 39.8926917749232 dB; SSIM 0.9184154153006246; runtime 3001.7 ms
+ifgsm: outcome UNSUCCESSFUL_PERTURBATION; actual region label mouse (0.19419167935848236); target confidence 0; L-inf 4/255; PSNR 45.07437597135565 dB; SSIM 0.9756534697880325; runtime 3859.9 ms
+Verdict for this pair: Neither method reached a verified targeted flip on this pair. One pair is not representative; aggregate several pairs with run_comparison_batch.py.

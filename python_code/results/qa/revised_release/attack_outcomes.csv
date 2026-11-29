@@ -1,0 +1,8 @@
+image_id,source_label,intended_target,actual_region_label,actual_region_confidence,attack_outcome,target_verified,seed,steps,epsilon_pixels
+15,dog,cat,cat,0.904023,TARGETED_SUCCESS,True,42,10,4.0
+18,bear,dog,bear,0.856644,UNSUCCESSFUL_PERTURBATION,False,42,10,4.0
+19,bear,dog,bear,0.931522,UNSUCCESSFUL_PERTURBATION,False,42,10,5.0
+20,bear,dog,bear,0.56459,UNSUCCESSFUL_PERTURBATION,False,42,22,5.0
+21,bear,dog,bear,0.667835,UNSUCCESSFUL_PERTURBATION,False,42,100,8.0
+22,bear,dog,bear,0.936977,UNSUCCESSFUL_PERTURBATION,False,42,1,2.0
+24,bear,dog,dog,0.989313,TARGETED_SUCCESS,True,42,10,5.0

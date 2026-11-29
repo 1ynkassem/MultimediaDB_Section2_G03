@@ -1,0 +1,93 @@
+{
+  "tool": "validate_submission",
+  "mode": "development",
+  "generated_utc": "2026-11-29T00:26:00.319340+00:00",
+  "overall": "PENDING",
+  "counts": {
+    "PASS": 14,
+    "PENDING": 2
+  },
+  "exit_code": 0,
+  "items": [
+    {
+      "check": "directory java_code/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "directory python_code/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "directory images/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "top level contains only java_code/, python_code/, images/, report.pdf, 45sec_video.mp4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "java_code/ contains the Java implementation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "python_code/ contains the Python implementation and model",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "report.pdf",
+      "status": "PENDING",
+      "detail": "added by the student before submission"
+    },
+    {
+      "check": "45sec_video.mp4",
+      "status": "PENDING",
+      "detail": "added by the student before submission"
+    },
+    {
+      "check": "images/bear_0.91.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, provenance OK"
+    },
+    {
+      "check": "images/bear_0.91_to_dog_0.99_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, provenance OK"
+    },
+    {
+      "check": "images/bear_dog_bear_0.85_median5x5.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, provenance OK"
+    },
+    {
+      "check": "images/dog_0.93.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, provenance OK"
+    },
+    {
+      "check": "images/dog_0.93_to_cat_0.90_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, provenance OK"
+    },
+    {
+      "check": "images/dog_cat_dog_0.59_median5x5.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, provenance OK"
+    },
+    {
+      "check": "no duplicate image content under different names",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "submission covers original, attacked and repaired images",
+      "status": "PASS",
+      "detail": "original=2, attacked=2, repaired=2"
+    }
+  ]
+}

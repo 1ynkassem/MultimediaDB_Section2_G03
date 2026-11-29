@@ -1,0 +1,566 @@
+{
+  "release": "MDIP_GITHUB_FINAL_WINDOWS_FIX",
+  "generated_utc": "2026-11-28T21:51:19.208338+00:00",
+  "layout": [
+    "java_code/",
+    "python_code/",
+    "images/ (empty, .gitkeep)",
+    "report.pdf (student)",
+    "45sec_video.mp4 (student)"
+  ],
+  "database": "java_code/database/mdip.sqlite: empty, all V5 tables",
+  "contains_images": false,
+  "contains_historical_records": false,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 1472,
+      "sha256": "f6f1c1a7b480b1147fd881a4c83c11f6553c54ea4c0e3233ee256d3336d7f7c8"
+    },
+    {
+      "path": "images/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "java_code/README.md",
+      "bytes": 16640,
+      "sha256": "3f59337277437de60eb35162fa07c1d7062b09ad19b8f07974c7852b132bd741"
+    },
+    {
+      "path": "java_code/database/evaluation_cases.csv",
+      "bytes": 22,
+      "sha256": "a16cf4213b344653ba8d810037bb76e0d9f5f1730ae9fc0d5c7e23af72ad00c8"
+    },
+    {
+      "path": "java_code/database/mdip.sqlite",
+      "bytes": 147456,
+      "sha256": "b0efdada9aabc2ffeb4f1f8bd848c3c76922a3086f1105e00be55f3881a06d61"
+    },
+    {
+      "path": "java_code/database/qa_holdout_sources.csv",
+      "bytes": 82,
+      "sha256": "e4705ecbb287d3fe64699bd137c9ae1dfd24a36a0ad05362fdef1ced4f47ba84"
+    },
+    {
+      "path": "java_code/docs/FINAL_ACCEPTANCE_CHECKLIST.md",
+      "bytes": 4185,
+      "sha256": "8ca4a96b4eb1da3b979cc32ec2e2e578580a2bf7fa07e63135761ea0dda55d6f"
+    },
+    {
+      "path": "java_code/docs/FINAL_BUGFIX_CHANGELOG.md",
+      "bytes": 11095,
+      "sha256": "45b45d28347eaf8c3c593ca999747befcc1eb544a7d6ab2e347b1ce8372b3055"
+    },
+    {
+      "path": "java_code/docs/GUI_ACCEPTANCE.csv",
+      "bytes": 5804,
+      "sha256": "7b245d47b44862076d84d3abd334e7f123920df0cc69e851efa1fc75333f276b"
+    },
+    {
+      "path": "java_code/docs/REQUIREMENTS_COMPLIANCE.md",
+      "bytes": 9656,
+      "sha256": "085454194bf8f374dd9f0166c5d246b228e1e61a1758a47aa2d43e293cdc80c1"
+    },
+    {
+      "path": "java_code/docs/TEST_RESULTS.md",
+      "bytes": 18837,
+      "sha256": "92bea783099995840b6dbdde38b2778f339fabae95fb3c2d01fc94a7460488d9"
+    },
+    {
+      "path": "java_code/docs/VIDEO_AND_DEMO_SCRIPT.md",
+      "bytes": 3362,
+      "sha256": "1d9e6c8026f975dd88595b6698bdd21e767031551fe96e06c1d3fba054ce563d"
+    },
+    {
+      "path": "java_code/pom.xml",
+      "bytes": 1342,
+      "sha256": "f737bb17cfe39601236558bb8ec6a2ccb71a560f1cea5c8ea49b7266f0ce82ba"
+    },
+    {
+      "path": "java_code/results/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "java_code/scripts/RUN_FINAL_TESTS.ps1",
+      "bytes": 192,
+      "sha256": "e85b499e231ae5c796403861c56d744896167e6c8c5ec05703cf59118a5acf55"
+    },
+    {
+      "path": "java_code/scripts/RUN_FINAL_VALIDATION.ps1",
+      "bytes": 865,
+      "sha256": "2780bad8f27acfce054f4f18633981f77785dc9558bb5698dee090a106aedd7f"
+    },
+    {
+      "path": "java_code/scripts/SETUP_WINDOWS.ps1",
+      "bytes": 1309,
+      "sha256": "0ba669fd7ea46209a49e4d702893de90700b698aec72e11f901b203c930ec154"
+    },
+    {
+      "path": "java_code/scripts/START_GUI.ps1",
+      "bytes": 683,
+      "sha256": "077221fb828c097a39a6c818ccc1d36dc23801eea46fe5aa534ce58fb87ccf13"
+    },
+    {
+      "path": "java_code/scripts/run_final_validation.sh",
+      "bytes": 706,
+      "sha256": "3778a692ef78fbb06858e7cb6839fe9ee05945da9c0f0a4eec99e2be168ed424"
+    },
+    {
+      "path": "java_code/scripts/setup_unix.sh",
+      "bytes": 1234,
+      "sha256": "88a8fc5579c8cc1c67d68443bb36338b37b2183b43f04616301114b4073a449a"
+    },
+    {
+      "path": "java_code/scripts/start_gui.sh",
+      "bytes": 697,
+      "sha256": "e782e3c5cd274e967e6f497513b7e3209399881093dd6a297c8ab63a488ea595"
+    },
+    {
+      "path": "java_code/src/MDIPAdaptiveRecovery.java",
+      "bytes": 35056,
+      "sha256": "e1078bf1cee812b4ef0d61b1cd6cfe11905a6d9ad84a06f7cd5790325b8c8945"
+    },
+    {
+      "path": "java_code/src/MDIPAuditView.java",
+      "bytes": 9555,
+      "sha256": "925709712b5dc8471c9083a5fe469bd7924277c2f6c9eafd4fe8a202c4131f20"
+    },
+    {
+      "path": "java_code/src/MDIPAutoIngest.java",
+      "bytes": 30922,
+      "sha256": "ee729d250150d25d0e44308aab24b3e20fcc7ba2c5c26fee63e7214ffbfddbe7"
+    },
+    {
+      "path": "java_code/src/MDIPBenchmark.java",
+      "bytes": 25575,
+      "sha256": "40815b639d47f4e0a83af218c91e35ee20000bfc0ead0f0f26398af7fbd3c24f"
+    },
+    {
+      "path": "java_code/src/MDIPClassCBIR.java",
+      "bytes": 10971,
+      "sha256": "a8872ec1713927f4b21fe68e2c7096839b6e68d6f77d8731e5691868f87e2990"
+    },
+    {
+      "path": "java_code/src/MDIPCleanControl.java",
+      "bytes": 24487,
+      "sha256": "8fd9b9101ebd1f561b819bef4025dbf12d4018cecc2f1babfb30d0e32cda4dd9"
+    },
+    {
+      "path": "java_code/src/MDIPConsole.java",
+      "bytes": 48479,
+      "sha256": "b90e0a57abd533248dae1c9c9094a8b40990a9cd288ecbf90b281ebc1090b6ef"
+    },
+    {
+      "path": "java_code/src/MDIPDatabase.java",
+      "bytes": 34047,
+      "sha256": "1046427a457ee919575530e1e1fdfeccb557c3c56c6cb73c4ae9adcffcf58e9b"
+    },
+    {
+      "path": "java_code/src/MDIPDescriptorStore.java",
+      "bytes": 24006,
+      "sha256": "15b8911834a92e6fa4151fa7712a773388e56379c69ac5a0096bca9b1b37e7c3"
+    },
+    {
+      "path": "java_code/src/MDIPDesktopGUI.java",
+      "bytes": 113246,
+      "sha256": "5bf30b9a6156f1893067ee0330698db1a9e6ece95fec106b05572f85158d8c18"
+    },
+    {
+      "path": "java_code/src/MDIPDiagnosis.java",
+      "bytes": 62213,
+      "sha256": "cb4f162178f0321c2d4ee3ae40a13dd298c9afd186735fa04eebba95f190ccb2"
+    },
+    {
+      "path": "java_code/src/MDIPFilterSweep.java",
+      "bytes": 26587,
+      "sha256": "197b0ffcbe8a14f98ea5e710b1112d67c513380869c68c761650ec606bec5084"
+    },
+    {
+      "path": "java_code/src/MDIPGuidedAttack.java",
+      "bytes": 35024,
+      "sha256": "8218f99bdd7a5fc926d4438ff8e493cbbde8339ccf2c134588e66f710d4aa005"
+    },
+    {
+      "path": "java_code/src/MDIPGuidedMenu.java",
+      "bytes": 13890,
+      "sha256": "9ee055e98bbee38396e0ebad054f821df69e7256838e26a2ac0284d2f677650e"
+    },
+    {
+      "path": "java_code/src/MDIPImageExporter.java",
+      "bytes": 33040,
+      "sha256": "9c19f18cd8eefd0957762147c93c1e64147b7442d5228100a6b61523d8d90681"
+    },
+    {
+      "path": "java_code/src/MDIPJava.java",
+      "bytes": 41944,
+      "sha256": "a42a95d7082559af9c580c423b4845551631415176fd307f681b250096fdfcbe"
+    },
+    {
+      "path": "java_code/src/MDIPLogImporter.java",
+      "bytes": 22493,
+      "sha256": "7ca34e2c82e0c1ea60bfcdefcc3bbcdae53d66a67fa798bbe872466da1ce4827"
+    },
+    {
+      "path": "java_code/src/MDIPPaths.java",
+      "bytes": 3741,
+      "sha256": "6f9403962e1c452be584abe34a46bc912dcf1d8b9e1522b982e796638e207b4c"
+    },
+    {
+      "path": "java_code/src/MDIPRecovery.java",
+      "bytes": 29641,
+      "sha256": "1efd930e47fede39577ac4d9b28bac0867483cef96ae81d18fbe4be45521ff2e"
+    },
+    {
+      "path": "java_code/src/MDIPRegionEvidence.java",
+      "bytes": 11041,
+      "sha256": "0e596f378ca9240bb8a0389ee1918b61787d4065c650c1273861a7a8cff8fc38"
+    },
+    {
+      "path": "java_code/src/MDIPRuns.java",
+      "bytes": 7553,
+      "sha256": "106f6e9064185e1d5634ac0e0bbc4807556312b1b332b5128855022cf1e84b4a"
+    },
+    {
+      "path": "java_code/src/MDIPStatusBrowser.java",
+      "bytes": 5885,
+      "sha256": "ae67fd5fb71081df5981444b670b13e4b0c410ee5b8c5fe8392173200dfa0f5c"
+    },
+    {
+      "path": "java_code/src/MDIPUnicodeLauncher.java",
+      "bytes": 1481,
+      "sha256": "e04d127dd8588e9890f24cd9e2658e7fbf79eae765f116b4fb6191ecc0210dec"
+    },
+    {
+      "path": "java_code/tests/MDIPAttackMetadataSmoke.java",
+      "bytes": 1592,
+      "sha256": "dda2cfd50bfbd3e3c54aa3b249b066f37435161982b6236e5ada254310107c44"
+    },
+    {
+      "path": "java_code/tests/MDIPClassCBIRTest.java",
+      "bytes": 1684,
+      "sha256": "f185e6f493cb7d07273e6c2754c4f2e1b1fb0809aad4bd62d70f0e1f557ddd8b"
+    },
+    {
+      "path": "java_code/tests/MDIPContourAudit.java",
+      "bytes": 1378,
+      "sha256": "e9b650cfefa581f250baf7895b1527eb5ba9a1489c391a2d9399485394719dd9"
+    },
+    {
+      "path": "java_code/tests/MDIPDescriptorV2Test.java",
+      "bytes": 3915,
+      "sha256": "356bc134b18cce9de92692dbb65e1a76e14bc102dfd91648fbe8ee1c7974b5b3"
+    },
+    {
+      "path": "java_code/tests/MDIPDiagnosisReferenceSmoke.java",
+      "bytes": 7728,
+      "sha256": "9036e8255063a6061530fc501b0298ad23b5ed05e41764b5e59bf008bd96613c"
+    },
+    {
+      "path": "java_code/tests/MDIPFilterNumericTest.java",
+      "bytes": 9119,
+      "sha256": "121d2e18b2486270025e0ef13f2358dbf2daa5357d16a88e74eb9177ee0d0972"
+    },
+    {
+      "path": "java_code/tests/MDIPGuiSmokeTest.java",
+      "bytes": 5905,
+      "sha256": "acb8dd12dab1cf730151e755035735319ad64ca12e5e81d5eab7d84a1feeda63"
+    },
+    {
+      "path": "java_code/tests/MDIPImageExporterNamingTest.java",
+      "bytes": 3655,
+      "sha256": "eca9c3642960e2b3e035fe9d0082576fda0632bca998f081ff0440c88f76a7b2"
+    },
+    {
+      "path": "java_code/tests/MDIPMultiObjectDiagnosisTest.java",
+      "bytes": 5903,
+      "sha256": "e43e5e1b5ea36489431b4aa066d8a5dd13a0610fa7fe94dfb386b3a032ca29ac"
+    },
+    {
+      "path": "java_code/tests/MDIPRegionEvidenceTest.java",
+      "bytes": 5599,
+      "sha256": "04cd6e9cdfd4346f69ca4122e9442ba7b850fc678bc68dd90777ebbd167b7e59"
+    },
+    {
+      "path": "python_code/README.md",
+      "bytes": 1805,
+      "sha256": "89dc773ef95bfa64dcfaa10546a7133e50f61ec054c6ef2015822a2f0059af8e"
+    },
+    {
+      "path": "python_code/attack/compare_attacks.py",
+      "bytes": 12050,
+      "sha256": "5a2ec75ab2b539ae4342b8028edec5bbf14c3b3cf803d87e2b8d1c94633aae11"
+    },
+    {
+      "path": "python_code/attack/run_comparison_batch.py",
+      "bytes": 4992,
+      "sha256": "6b02b9c693a143693978936081d44be95d8b40a7c2877427c56e98cd0f5b84b0"
+    },
+    {
+      "path": "python_code/bridge/guided_attack.py",
+      "bytes": 19639,
+      "sha256": "94087c823419e40f04f442520ab76adf0bba8db5bc93dde7b0fd32d2f49f96dd"
+    },
+    {
+      "path": "python_code/bridge/yolo_batch.py",
+      "bytes": 2451,
+      "sha256": "d15e2f77aa6ad7000a865eb71f5f84c3d4e6fd2b66bec423e6ea5a0a13aa5d41"
+    },
+    {
+      "path": "python_code/crosstest/analyze_crosstest.py",
+      "bytes": 5253,
+      "sha256": "3e01347256bfb8bc5fb658fd1fb20add71d7049402a4b16593f57b4e557c1c51"
+    },
+    {
+      "path": "python_code/crosstest/prepare_crosstest.py",
+      "bytes": 8378,
+      "sha256": "f79ff74fedda2beb2a1d81b478b5b45231586db799a342562ace26bd16c69f24"
+    },
+    {
+      "path": "python_code/defense/defense_pipeline.py",
+      "bytes": 3376,
+      "sha256": "bf71d56e529af3f10296408bf22e420d91fcb71e24b4538b31c3445a8c98a911"
+    },
+    {
+      "path": "python_code/detection/baseline_detection.py",
+      "bytes": 2502,
+      "sha256": "77779c524a6ce5606ab651bae3e945a1f554919a39df5ea22d99358859e4ebe7"
+    },
+    {
+      "path": "python_code/evaluation/aggregate_recovery.py",
+      "bytes": 16498,
+      "sha256": "2edbe70746f511f6f0ff6413b7bae29909b6e54ea8022c5548a613407b9f44ad"
+    },
+    {
+      "path": "python_code/evaluation/evaluate_anomalies.py",
+      "bytes": 7823,
+      "sha256": "6251d02a0a3d74fcf1bddd8500744cd9a9b198f4d5673820944c02a2d1d70891"
+    },
+    {
+      "path": "python_code/evaluation/evaluate_holdout.py",
+      "bytes": 12556,
+      "sha256": "48de8634d287a60b9d770516592acd1ffbf6198dee63322c805ffe9cc7859069"
+    },
+    {
+      "path": "python_code/evaluation/evaluate_partitioned.py",
+      "bytes": 22178,
+      "sha256": "dc9d3422ea8b4616cbe61f4542f18f082d0e0475349705c835972c57e6cc95bf"
+    },
+    {
+      "path": "python_code/evaluation/evaluate_saved_diagnoses.py",
+      "bytes": 4221,
+      "sha256": "361a59a3b70640a6a72b2e1e98fb14b30a3a3920e64cca2fc87afbe986496b6e"
+    },
+    {
+      "path": "python_code/evaluation/final_attack_audit.py",
+      "bytes": 4992,
+      "sha256": "25d217a6d230db999934b8980a572a741b4a37f78806cce1833508453bdae3dc"
+    },
+    {
+      "path": "python_code/evaluation/verify_attack_replay.py",
+      "bytes": 4391,
+      "sha256": "bb0b273e51f9a2b8f827410de3016545274ff7c62ddd675c2e055f5ea4eabfc1"
+    },
+    {
+      "path": "python_code/java_runner.py",
+      "bytes": 2829,
+      "sha256": "4ac7c856e5033a5cf5369fbe82aadb0b40126c7c8ceeddb210856c42fc2b3c75"
+    },
+    {
+      "path": "python_code/mdip_paths.py",
+      "bytes": 1938,
+      "sha256": "b7627ac6e150c1e5343987a1009de95cf5741f530ccd075a63151260c5a934ad"
+    },
+    {
+      "path": "python_code/models/yolov8n.pt",
+      "bytes": 6549796,
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+    },
+    {
+      "path": "python_code/python_environment_freeze.txt",
+      "bytes": 946,
+      "sha256": "7af1a3b33e2785086cc63d58fcb2d9535aeacc36b74643e87e81da9700ae4ed8"
+    },
+    {
+      "path": "python_code/requirements.txt",
+      "bytes": 337,
+      "sha256": "b6a7b9f339d38ebf0ff72d2d367333dd0ebc83406ebfa54ca6d73eaa21796750"
+    },
+    {
+      "path": "python_code/results/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "python_code/run_final_validation.py",
+      "bytes": 19367,
+      "sha256": "da0b602a535ebe34d4f4362355b9b1e56091efb6618e9b189acc4067ba0fb514"
+    },
+    {
+      "path": "python_code/tests/test_acceptance_diagnosis.py",
+      "bytes": 1207,
+      "sha256": "2e8ca1679b91d15a24dcbdefd23cb992fc25c46def1b18725cde32bd7abed919"
+    },
+    {
+      "path": "python_code/tests/test_acceptance_eval.py",
+      "bytes": 3104,
+      "sha256": "4062bc5c29d5fade3e1d7a7f8be8cc2024df823557d3540efa51aac1580b4c26"
+    },
+    {
+      "path": "python_code/tests/test_acceptance_gui_matrix.py",
+      "bytes": 935,
+      "sha256": "dfb9b4e60555206bb578a4ebefd93ce851753cd026fdc285ddeb2e18ac62eeab"
+    },
+    {
+      "path": "python_code/tests/test_attack_attempts.py",
+      "bytes": 5801,
+      "sha256": "2e99fdc4bb6d22ba9dbc8b79d48f59b20e7b0465ba81a876bf5509d04cb1ba12"
+    },
+    {
+      "path": "python_code/tests/test_auto_index_closeout.py",
+      "bytes": 3155,
+      "sha256": "308956d2218c28ad76471dbad91e18a477487b6a35f69a051d90b384d4cbce6b"
+    },
+    {
+      "path": "python_code/tests/test_bridge_autograd.py",
+      "bytes": 1722,
+      "sha256": "1a57f6586f225bf69fc0539483d28088f876e3ae29193b3565f86f4660349d08"
+    },
+    {
+      "path": "python_code/tests/test_bugfix_release.py",
+      "bytes": 3930,
+      "sha256": "70a42ea529a624aa5ce48d42edb8967b65b0552289111c16cf764d518286d44b"
+    },
+    {
+      "path": "python_code/tests/test_crosstest.py",
+      "bytes": 3302,
+      "sha256": "2d8be87551065ff74b47be7031e45c8aea7abe00540ad715232f233d9a21453e"
+    },
+    {
+      "path": "python_code/tests/test_descriptor_migration.py",
+      "bytes": 3719,
+      "sha256": "53973482921c7e562a204a69eafd50c52a1dcb7ff57ae6d0aa575b96b14ec0ef"
+    },
+    {
+      "path": "python_code/tests/test_diagnosis_history_qa.py",
+      "bytes": 2273,
+      "sha256": "1d2a6107b6e584695b528418fdc2b787113c51e98248c53cd10c994f3a04b9fd"
+    },
+    {
+      "path": "python_code/tests/test_evaluate_anomalies.py",
+      "bytes": 4281,
+      "sha256": "49fd2e2218ebeec58ea1f676118059b2cd7ebeb6963f89c1f45a72d52f23a7ea"
+    },
+    {
+      "path": "python_code/tests/test_evaluate_partitioned.py",
+      "bytes": 4662,
+      "sha256": "f398fa5c419f8adb5b3da7a9e62c9ebef89c3f9b1915528cecdbfeda78c65e59"
+    },
+    {
+      "path": "python_code/tests/test_image_export.py",
+      "bytes": 10983,
+      "sha256": "ed36238118dc4719db0221e021c711e9b7ac5f21b70db9676c2355819f981700"
+    },
+    {
+      "path": "python_code/tests/test_index_verifier.py",
+      "bytes": 3187,
+      "sha256": "46fc2f3c8740c6c1c73b2d5648aec8873c4ab9e9abf3b52482da34157468c266"
+    },
+    {
+      "path": "python_code/tests/test_ingestion_edge_cases.py",
+      "bytes": 5748,
+      "sha256": "6353d2683f2183fdfa523789388816d17abe4897683947c289490df414d0e55d"
+    },
+    {
+      "path": "python_code/tests/test_java_regression.py",
+      "bytes": 3490,
+      "sha256": "0bc4400ad1e270e7477c00c08263adcd990286b761f19d9abdd4e49a814c30c1"
+    },
+    {
+      "path": "python_code/tests/test_mdip_qa.py",
+      "bytes": 4393,
+      "sha256": "87ff0ce45eb810a4ce9d05cadfe36b52ffe2ee3f592cc641c0f12437d1c784d8"
+    },
+    {
+      "path": "python_code/tests/test_migrate_v4_layout.py",
+      "bytes": 3560,
+      "sha256": "c46f462ed969e0dfe5c0d06698ef80d094b982ef5c27e8da8b1c62b199c2f90e"
+    },
+    {
+      "path": "python_code/tests/test_v4_integration.py",
+      "bytes": 21178,
+      "sha256": "7008d862a2000a852a8831fa148387d3ea02771494b4445b63b225febb260841"
+    },
+    {
+      "path": "python_code/tests/test_validate_submission.py",
+      "bytes": 7032,
+      "sha256": "e43dd9d7b30ab7d5728e75f05fed8a8f2ce7bb8df842d8241b44e5f4620c094d"
+    },
+    {
+      "path": "python_code/tests/test_windows_compatibility.py",
+      "bytes": 6525,
+      "sha256": "b4340671de17d66bac1ba7d5c5fc316ec34174f7f8e4daeab0863ea6cd0698cf"
+    },
+    {
+      "path": "python_code/tools/backup_mdip_sqlite.py",
+      "bytes": 846,
+      "sha256": "ffb53b373a1f9ad308b6876eb2e1fcb74dbc0667b0012592196eeee9c3e24a8f"
+    },
+    {
+      "path": "python_code/tools/check_input_fixtures.py",
+      "bytes": 3120,
+      "sha256": "5131430f20952204277a404d2fe9f5e1b0e6b3c08460e04e954910bc0f1c80a4"
+    },
+    {
+      "path": "python_code/tools/download_commons_holdout.py",
+      "bytes": 11459,
+      "sha256": "68c7ce291e5ee41c9187daf3834bc196256b82ffe70152f1906ace27624ae47f"
+    },
+    {
+      "path": "python_code/tools/generate_input_fixtures.py",
+      "bytes": 2714,
+      "sha256": "f71d03a7d4389bc9bc365bffddb1fc18a7023f2bc1685b9becc60d9bc42e8b94"
+    },
+    {
+      "path": "python_code/tools/make_gui_checklist.py",
+      "bytes": 5704,
+      "sha256": "cbfee7b97a7dd019bf56ef66c88c9cd62057d125ae0448cbdd55ae56c276da40"
+    },
+    {
+      "path": "python_code/tools/mdip_migrate_descriptors.py",
+      "bytes": 2853,
+      "sha256": "80e79294c09c67b9704f2b55fba606bb72927369043433db32a199fd0ce246ff"
+    },
+    {
+      "path": "python_code/tools/mdip_qa.py",
+      "bytes": 22386,
+      "sha256": "3fcbc6c524636735f684f2d1c8e8c8445bd855cf2980f6a0c0547fc0b1ce1dd0"
+    },
+    {
+      "path": "python_code/tools/migrate_v4_layout.py",
+      "bytes": 4947,
+      "sha256": "b34348658724e9c306c22d6e1ad2fc74d9e63f397d1f7aa7fcfa7f1c05aa01e4"
+    },
+    {
+      "path": "python_code/tools/score_gui_checklist.py",
+      "bytes": 1609,
+      "sha256": "d438ecd9d7fdd8491d2f8d5bcac4d9e9edd2f6c5957a025a36f1b93c6de72b79"
+    },
+    {
+      "path": "python_code/tools/verify_index_after_action.py",
+      "bytes": 5525,
+      "sha256": "dcde2be729eb20e6781f20a187e7cb5adbcb226034720a88467ba0a8b0a7904d"
+    },
+    {
+      "path": "python_code/utils/reproducibility.py",
+      "bytes": 317,
+      "sha256": "7e287bf3fb3e96d173a2f08b4e2a4a785d9a0ccfa14a613bef50407446bf2755"
+    },
+    {
+      "path": "python_code/validate_submission.py",
+      "bytes": 10836,
+      "sha256": "e67046031d25ada50ab0dd2b5f7b04dcfb17d140e33f4b92c69faed3387fac2b"
+    }
+  ]
+}
