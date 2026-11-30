@@ -82,7 +82,8 @@ public final class MDIPGuidedAttack {
                 (args.length != 4
                         && args.length != 5
                         && args.length != 6
-                        && args.length != 7)
+                        && args.length != 7
+                        && args.length != 8)
                         || !args[0].equalsIgnoreCase("run")
         ) {
 
@@ -90,7 +91,7 @@ public final class MDIPGuidedAttack {
                     "Usage: MDIPGuidedAttack run "
                             + "<cleanSourceId> <targetLabel> "
                             + "<cleanTargetReferenceId> "
-                            + "[epsilonPixels=8] [steps=10] [seed=42]"
+                            + "[epsilonPixels=8] [steps=10] [seed=42] [ifgsm|targeted-noise]"
             );
 
             return;
@@ -115,6 +116,11 @@ public final class MDIPGuidedAttack {
         int seed = args.length >= 7
                 ? Integer.parseInt(args[6])
                 : 42;
+
+        String method = args.length >= 8 ? args[7].trim().toLowerCase(Locale.ROOT) : "ifgsm";
+        if (!Set.of("ifgsm", "targeted-noise").contains(method)) {
+            throw new InvalidAttack("Unknown attack method: " + method);
+        }
 
         if (
                 sourceId <= 0
@@ -154,7 +160,7 @@ public final class MDIPGuidedAttack {
                     "Initialize SQLite first."
             );
         }
-        startAttempt(dbPath, model, sourceId, guideId, targetLabel, epsilon, steps, seed);
+        startAttempt(dbPath, model, sourceId, guideId, targetLabel, epsilon, steps, seed, method);
         if (epsilon < 1 || epsilon > 8 || steps < 1 || steps > 100 || seed < 0) {
             throw new InvalidAttack("Epsilon must be 1..8 RGB levels; steps must be 1..100; seed must be non-negative.");
         }
@@ -264,6 +270,8 @@ public final class MDIPGuidedAttack {
                 Integer.toString(steps),
                 "--seed",
                 Integer.toString(seed),
+                "--method",
+                method,
                 "--output",
                 output.toString()
         );
@@ -326,10 +334,16 @@ public final class MDIPGuidedAttack {
                     "Python attack metadata disagrees with the Java parameters."
             );
         }
-        double alpha = metadataDouble(json, "alpha");
-        double expectedAlpha = epsilon / 255.0 / steps;
-        if (!Double.isFinite(alpha) || Math.abs(alpha - expectedAlpha) > 1e-12) {
-            throw new IllegalStateException("Python alpha does not match epsilon/steps.");
+        if (!method.equals(metadataString(json, "method"))) {
+            throw new IllegalStateException("Python attack method disagrees with Java selection.");
+        }
+        Double alpha = null;
+        if (method.equals("ifgsm")) {
+            alpha = metadataDouble(json, "alpha");
+            double expectedAlpha = epsilon / 255.0 / steps;
+            if (!Double.isFinite(alpha) || Math.abs(alpha - expectedAlpha) > 1e-12) {
+                throw new IllegalStateException("Python alpha does not match epsilon/steps.");
+            }
         }
         int savedLinf = metadataInt(json, "saved_linf_pixels");
         if (savedLinf > epsilon) {
@@ -378,7 +392,7 @@ public final class MDIPGuidedAttack {
                 new String[]{
                         "record-attack",
                         Long.toString(newId),
-                        "reference_guided_iterative_steps_"
+                        (method.equals("ifgsm") ? "reference_guided_iterative_steps_" : "targeted_noise_trials_")
                                 + steps,
                         targetLabel,
                         Integer.toString(epsilon),
@@ -465,7 +479,7 @@ public final class MDIPGuidedAttack {
                 ps.setInt(5, epsilon);
                 ps.setInt(6, steps);
                 ps.setInt(7, seed);
-                ps.setDouble(8, alpha);
+                if (alpha == null) ps.setNull(8, Types.REAL); else ps.setDouble(8, alpha);
                 ps.setString(9, MDIPPaths.portable(model));
                 ps.setString(10, MDIPPaths.portable(report));
 
@@ -557,7 +571,7 @@ public final class MDIPGuidedAttack {
         System.out.println("Reproducibility seed: " + seed
                 + "; epsilon pixels: " + epsilon
                 + "; steps: " + steps
-                + "; alpha: " + alpha);
+                + "; method: " + method + "; alpha: " + (alpha == null ? "N/A" : alpha));
 
         System.out.println(
                 "Experiment directory: " + output
@@ -865,17 +879,17 @@ public final class MDIPGuidedAttack {
     }
 
     private static void startAttempt(Path dbPath, Path model, long sourceId, long guideId, String target,
-                                     int epsilon, int steps, int seed) {
+                                     int epsilon, int steps, int seed, String method) {
         attemptDb = dbPath; attemptStart = System.currentTimeMillis();
         try (Connection db = connect(dbPath)) {
             createAttemptTable(db);
             try (PreparedStatement ps = db.prepareStatement("INSERT INTO attack_attempts(created_utc, origin, attack_method, "
                     + "status, source_image_id, target_reference_id, target_label, epsilon_pixels, steps, seed, model_path) "
-                    + "VALUES(?, 'orchestrator', 'ifgsm', 'RUNNING', "
+                    + "VALUES(?, 'orchestrator', ?, 'RUNNING', "
                     + "(SELECT id FROM images WHERE id=?), (SELECT id FROM images WHERE id=?), ?, ?, ?, ?, ?)")) {
                 ps.setString(1, Instant.now().toString());
-                ps.setLong(2, sourceId); ps.setLong(3, guideId); ps.setString(4, target);
-                ps.setInt(5, epsilon); ps.setInt(6, steps); ps.setInt(7, seed); ps.setString(8, MDIPPaths.portable(model));
+                ps.setString(2, method); ps.setLong(3, sourceId); ps.setLong(4, guideId); ps.setString(5, target);
+                ps.setInt(6, epsilon); ps.setInt(7, steps); ps.setInt(8, seed); ps.setString(9, MDIPPaths.portable(model));
                 ps.executeUpdate();
             }
             try (Statement st = db.createStatement(); ResultSet rs = st.executeQuery("SELECT last_insert_rowid()")) {

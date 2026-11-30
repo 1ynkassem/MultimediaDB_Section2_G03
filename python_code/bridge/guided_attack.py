@@ -656,8 +656,9 @@ def main():
         encoding="utf-8"
     )
 
-    print(f"Reproducibility: seed={args.seed}, steps={args.steps}, "
-          f"epsilon={args.epsilon}/255, alpha={alpha:.10f}")
+    alpha_text = f"{alpha:.10f}" if args.method == "ifgsm" else "N/A"
+    print(f"Reproducibility: method={args.method}, seed={args.seed}, steps={args.steps}, "
+          f"epsilon={args.epsilon}/255, alpha={alpha_text}")
 
     print(
         f"GUIDED ATTACK: success={success}, "

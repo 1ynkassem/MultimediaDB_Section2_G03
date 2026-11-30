@@ -51,6 +51,7 @@ public final class MDIPDesktopGUI extends JFrame {
     private final JTextField targetField = new JTextField("cat", 14);
     private final JTextField searchField = new JTextField(18);
     private final JComboBox<Reference> referenceBox = new JComboBox<>();
+    private final JComboBox<String> attackMethodBox = new JComboBox<>(new String[]{"ifgsm", "targeted-noise"});
 
     // V5 default 4/255: at 8/255 the I-FGSM pattern became visible in flat areas (snow, grey letterbox bars)
     // in the cross-test, while 4/255 still flipped YOLO on 3/3 tested sources (PSNR ~45 dB, SSIM ~0.98).
@@ -447,6 +448,91 @@ public final class MDIPDesktopGUI extends JFrame {
     // STEP 3 - ATTACK
     // =====================================================
 
+
+    // Read-only visualization. No detector calls, database writes or submission exports.
+    private void showNoiseVisualization() {
+        try {
+            if (cleanId <= 0) {
+                alert("Choose a clean source in Library first.");
+                return;
+            }
+            final long source = cleanId;
+            final BufferedImage original = ImageIO.read(imagePath(source).toFile());
+            if (original == null) throw new IOException("Cannot read original image.");
+            BufferedImage candidate = null;
+            long attackId = -1;
+            // Use only an attack with recorded lineage to the current source.
+            try (Connection db = connect(); PreparedStatement ps = db.prepareStatement(
+                    "SELECT poisoned_image_id FROM guided_attack_runs WHERE source_image_id=? ORDER BY id DESC LIMIT 1")) {
+                ps.setLong(1, source);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) attackId = rs.getLong(1);
+                }
+            }
+            if (attackId > 0) candidate = ImageIO.read(imagePath(attackId).toFile());
+            final BufferedImage attacked = candidate != null && candidate.getWidth() == original.getWidth()
+                    && candidate.getHeight() == original.getHeight() ? candidate : null;
+            JComboBox<String> mode = new JComboBox<>(new String[]{"Visible uniform noise (preview only)",
+                    "Amplified absolute difference (latest recorded attack)"});
+            JSlider strength = new JSlider(1, 64, 32);
+            strength.setMajorTickSpacing(16); strength.setPaintTicks(true);
+            JComboBox<Integer> gain = new JComboBox<>(new Integer[]{1, 5, 10, 20});
+            gain.setSelectedItem(10);
+            JLabel left = new JLabel("Original", SwingConstants.CENTER);
+            JLabel right = new JLabel("Preview", SwingConstants.CENTER);
+            left.setVerticalTextPosition(SwingConstants.BOTTOM); left.setHorizontalTextPosition(SwingConstants.CENTER);
+            right.setVerticalTextPosition(SwingConstants.BOTTOM); right.setHorizontalTextPosition(SwingConstants.CENTER);
+            left.setIcon(new ImageIcon(original.getScaledInstance(340, 340, Image.SCALE_SMOOTH)));
+            JLabel info = new JLabel();
+            JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT));
+            controls.add(mode); controls.add(new JLabel("Noise amplitude:")); controls.add(strength);
+            controls.add(new JLabel("Difference gain:")); controls.add(gain);
+            JPanel pictures = new JPanel(new GridLayout(1, 2, 12, 0));
+            pictures.add(left); pictures.add(right);
+            Runnable refresh = () -> {
+                boolean diff = mode.getSelectedIndex() == 1;
+                strength.setEnabled(!diff); gain.setEnabled(diff);
+                if (diff && attacked == null) {
+                    right.setIcon(null); right.setText("No aligned recorded attack for this source");
+                    info.setText("Select a source with a recorded attack of matching dimensions."); return;
+                }
+                int amplitude = strength.getValue();
+                int multiplier = (Integer) gain.getSelectedItem();
+                Random random = new Random(42);
+                BufferedImage out = new BufferedImage(original.getWidth(), original.getHeight(), BufferedImage.TYPE_INT_RGB);
+                for (int y = 0; y < out.getHeight(); y++) {
+                    for (int x = 0; x < out.getWidth(); x++) {
+                        int a = original.getRGB(x, y), b = diff ? attacked.getRGB(x, y) : 0;
+                        int rgb = 0;
+                        for (int shift : new int[]{16, 8, 0}) {
+                            int v = (a >> shift) & 255;
+                            int value = diff ? Math.abs(v - ((b >> shift) & 255)) * multiplier
+                                    : v + random.nextInt(2 * amplitude + 1) - amplitude;
+                            rgb |= Math.max(0, Math.min(255, value)) << shift;
+                        }
+                        out.setRGB(x, y, rgb);
+                    }
+                }
+                right.setIcon(new ImageIcon(out.getScaledInstance(340, 340, Image.SCALE_SMOOTH)));
+                right.setText(diff ? "Absolute difference x" + multiplier : "Visible noise preview");
+                info.setText(diff ? "Display gain only; stored attacked pixels unchanged."
+                        : "Uniform noise amplitude " + amplitude + "/255; seed 42; not an attack result.");
+            };
+            mode.addActionListener(e -> refresh.run());
+            strength.addChangeListener(e -> { if (!strength.getValueIsAdjusting()) refresh.run(); });
+            gain.addActionListener(e -> refresh.run());
+            JPanel panel = new JPanel(new BorderLayout(8, 8));
+            panel.add(controls, BorderLayout.NORTH); panel.add(pictures, BorderLayout.CENTER);
+            JPanel footer = new JPanel(new GridLayout(2, 1));
+            footer.add(info); footer.add(new JLabel("DEMO ONLY: no inference, no database writes, no submission export."));
+            panel.add(footer, BorderLayout.SOUTH);
+            refresh.run();
+            JOptionPane.showMessageDialog(this, panel, "Noise visualization - source " + source, JOptionPane.PLAIN_MESSAGE);
+        } catch (Exception e) {
+            alert("Noise visualization: " + describe(e));
+        }
+    }
+
     private JPanel attackPage() {
 
         JPanel p = page(
@@ -484,11 +570,14 @@ public final class MDIPDesktopGUI extends JFrame {
                 referenceBox
         );
 
+        addRow(p, text("Attack method:"), attackMethodBox);
+        addRow(p, text("I-FGSM: gradient-based. Targeted noise: uniform random candidates. Neither guarantees success."));
+
         addRow(
                 p,
                 text("Epsilon (1-8, PDF recommends 2-8):"),
                 epsilonSpinner,
-                text("Iterations (1-100):"),
+                text("Iterations / noise trials (1-100):"),
                 stepsSpinner
         );
 
@@ -502,6 +591,9 @@ public final class MDIPDesktopGUI extends JFrame {
         );
 
         addRow(p, attackInfo);
+        addRow(p, action("VISIBLE NOISE / DIFFERENCE MAP (DEMO ONLY)", false,
+                this::showNoiseVisualization));
+
 
         addRow(
                 p,
@@ -1474,6 +1566,7 @@ public final class MDIPDesktopGUI extends JFrame {
 
             int epsilon = (Integer) epsilonSpinner.getValue();
             int steps = (Integer) stepsSpinner.getValue();
+            String method = (String) attackMethodBox.getSelectedItem();
 
             int response =
                     JOptionPane.showConfirmDialog(
@@ -1481,6 +1574,7 @@ public final class MDIPDesktopGUI extends JFrame {
 
                             "Run the experimental targeted attack? " +
                                     "A new record may be created.\n" +
+                                    "Method: " + method + "\n" +
                                     "Epsilon: " + epsilon + "/255, " +
                                     "iterations: " + steps,
 
@@ -1512,7 +1606,9 @@ public final class MDIPDesktopGUI extends JFrame {
                                             target,
                                             Long.toString(ref.id()),
                                             Integer.toString(epsilon),
-                                            Integer.toString(steps)
+                                            Integer.toString(steps),
+                                            "42",
+                                            method
                                     }
                             );
                         } catch (Exception attackFailure) {
@@ -1573,6 +1669,17 @@ public final class MDIPDesktopGUI extends JFrame {
         }
     }
 
+    // Display only: the stored regional verification remains authoritative.
+    private static String attackConfidenceLevel(boolean verified, double confidence) {
+        if (!verified) return "Not a verified targeted success";
+        if (!Double.isFinite(confidence) || confidence < 0.25 || confidence > 1.0)
+            return "Review confidence metadata";
+        if (confidence < 0.50) return "Low";
+        if (confidence < 0.80) return "Moderate";
+        if (confidence < 0.95) return "High";
+        return "Very high";
+    }
+
     private void showAttackResult(long id) {
 
         try (
@@ -1611,13 +1718,15 @@ public final class MDIPDesktopGUI extends JFrame {
                         String.format(
                                 Locale.US,
                                 "<html>Image %d | <b>%s</b> | method %s | %s &rarr; intended %s, actual %s %s<br>" +
-                                        "target %.1f%% | source %.1f%% (before %s%%) | epsilon %d/255 | saved L∞ %s/255 | " +
+                                        "Target confidence: %.2f%% | Confidence level: %s<br>" +
+                                        "Source confidence: %.2f%% (before %s%%) | epsilon %d/255 | saved L∞ %s/255 | " +
                                         "PSNR %s dB | SSIM %s<br>steps %s | seed %s | runtime %s ms | %s | %s</html>",
                                 id, outcome,
                                 rs.getString(12) == null ? "ifgsm" : rs.getString(12),
                                 rs.getString(14) == null ? "?" : rs.getString(14), rs.getString(13),
                                 rs.getString(10) == null ? "none" : rs.getString(10), metricText(rs,11,100,1) + "%",
                                 rs.getDouble(2) * 100,
+                                attackConfidenceLevel(success, rs.getDouble(2)),
                                 rs.getDouble(3) * 100, metricText(rs,7,100,1),
                                 rs.getInt(4), metricText(rs,8,1,0), metricText(rs,5,1,2), metricText(rs,6,1,4),
                                 rs.getString(15), rs.getString(16), rs.getString(17) == null ? "N/A" : rs.getString(17),
