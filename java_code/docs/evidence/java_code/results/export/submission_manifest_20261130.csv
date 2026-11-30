@@ -1,0 +1,10 @@
+filename,kind,image_id,original_label,attacked_label,result_label,confidence,model,algorithm,sha256,exported_utc
+dog_0.80.png,ORIGINAL,15,dog,,dog,0.804751098155975,,,13242ab93bf57c7fe3a5030f123d8806129be57b8dce44a5d8b46ebc83ac2a11,2026-11-30T02:14:51.245156300Z
+dog_0.80_to_bird_1.00_yolov8n_ifgsm.png,ATTACKED,16,dog,bird,bird,0.999983310699463,yolov8n,ifgsm,d6cf869a4a8bfd7a12f0e50df7b7a37ad339e0e201740f41e4dd35ca8486608d,2026-11-30T02:15:05.118848300Z
+dog_bird_dog_0.82_median5x5.png,REPAIRED,17,dog,bird,dog,0.823360562324524,,median5x5,4f950d84ce4d5f50dde7c010b817a5a062d22f8d2ef2153033da782d82a53232,2026-11-30T02:15:05.276536500Z
+giraffe_0.85.png,ORIGINAL,4,giraffe,,giraffe,0.851270616054535,,,0bc87f7ef25b377d101a0f40ac458addabb0df9992bb6aeee192fc982ad24c55,2026-11-30T02:15:04.651222800Z
+giraffe_0.85_to_cat_1.00_yolov8n_ifgsm.png,ATTACKED,5,giraffe,cat,cat,0.999015092849731,yolov8n,ifgsm,5b93b182455ceeadaa55995129da3df82f2b6491e3b9082c9ad1334e14e63204,2026-11-30T02:15:04.580979200Z
+giraffe_cat_giraffe_0.77_median7x7.png,REPAIRED,6,giraffe,cat,giraffe,0.774623036384583,,median7x7,3eff452c267abe52cbf1c2144ca9dc2020ee4095ac78d1d338dd7bdfa3cccf33,2026-11-30T02:15:04.722879600Z
+zebra_0.93.png,ORIGINAL,12,zebra,,zebra,0.930821776390076,,,b617ed66d73fecd9a4e54511974f30a77e685c6400a742845416396c960fb5e4,2026-11-30T02:15:04.909876400Z
+zebra_0.93_to_cat_1.00_yolov8n_ifgsm.png,ATTACKED,13,zebra,cat,cat,0.997978508472443,yolov8n,ifgsm,636944b010ae749c4428817427404af8e4643de3e79ae11094810986018404f1,2026-11-30T02:15:04.846499400Z
+zebra_cat_zebra_0.92_bilateral5x5.png,REPAIRED,14,zebra,cat,zebra,0.922575056552887,,bilateral5x5,4cb84b09f8da5aaacaebdc782cc1e9f169f932047fbc89be1adf25281161a18f,2026-11-30T02:15:04.982778100Z
