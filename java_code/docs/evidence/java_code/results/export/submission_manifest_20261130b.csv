@@ -1,0 +1,10 @@
+filename,kind,image_id,original_label,attacked_label,result_label,confidence,model,algorithm,sha256,exported_utc
+car_0.92.png,ORIGINAL,2,car,,car,0.924577653408051,,,dde462c27436d5119cb52ed0a084d6b96be70f824fd071579aeb82ff83a6790c,2026-11-30T07:40:30.758057800Z
+car_0.92_to_bird_0.95_yolov8n_ifgsm.png,ATTACKED,8,car,bird,bird,0.954124569892883,yolov8n,ifgsm,1bd89493e422e626bb0dcf86caa790b7200f851282dd17c8bb3a16aeeeef8faf,2026-11-30T07:40:30.542004300Z
+car_bird_car_0.49_median7x7.png,REPAIRED,9,car,bird,car,0.489750474691391,,median7x7,8a9e3d32f445c733a0766c15bd950bb44fb0e985a0e7ada558a6c3457ff97955,2026-11-30T07:40:30.997791600Z
+cat_0.87.png,ORIGINAL,4,cat,,cat,0.87246835231781,,,347d8ec71d5dba2f0ed566e4b3236c20abdff7253feeca91af84af4182fd07c5,2026-11-30T07:40:31.887031500Z
+cat_0.87_to_teddy-bear_1.00_yolov8n_ifgsm.png,ATTACKED,12,cat,teddy bear,teddy bear,0.999640703201294,yolov8n,ifgsm,7605a9cd0dc66881a201034c86b936c3264cc0d7d163021cd2a39cc81d94a03e,2026-11-30T07:40:31.597476800Z
+cat_teddy-bear_cat_0.93_gaussian5x5sigma1p2.png,REPAIRED,13,cat,teddy bear,cat,0.926569402217865,,gaussian5x5sigma1p2,acc30864cd93186fdf38a21b42e5d409c65e72f56393cb869d12fabe699b35af,2026-11-30T07:40:32.228905700Z
+person_0.92.png,ORIGINAL,3,person,,person,0.924126207828522,,,612eb91816fed78f6bfb1dc6b6713ae5b93d96cbba6fff6fd45e1d2ac274cfb5,2026-11-30T07:40:33.233310Z
+person_0.92_to_umbrella_1.00_yolov8n_ifgsm.png,ATTACKED,22,person,umbrella,umbrella,0.999852418899536,yolov8n,ifgsm,d3b3984a2a3f9991e50e9aff0965103c226cb3752017be27c2bda6f79b0576c1,2026-11-30T07:40:33.022427900Z
+person_umbrella_person_0.92_gaussian5x5sigma1p2.png,REPAIRED,23,person,umbrella,person,0.922583997249603,,gaussian5x5sigma1p2,7171fe52e30c72fb3b23765ccc2b5f7b3492e849209a3c6d6d10b5c4ab70b8d4,2026-11-30T07:40:33.509552700Z

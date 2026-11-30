@@ -340,9 +340,12 @@ public final class MDIPGuidedAttack {
         Double alpha = null;
         if (method.equals("ifgsm")) {
             alpha = metadataDouble(json, "alpha");
-            double expectedAlpha = epsilon / 255.0 / steps;
+            // Reports written before the PGD step-size fix have no alpha_factor (legacy eps/steps = 1.0).
+            double alphaFactor = json.matches("(?s).*\"alpha_factor\"\\s*:\\s*-?[0-9.].*")
+                    ? metadataDouble(json, "alpha_factor") : 1.0;
+            double expectedAlpha = expectedAlpha(epsilon, steps, alphaFactor);
             if (!Double.isFinite(alpha) || Math.abs(alpha - expectedAlpha) > 1e-12) {
-                throw new IllegalStateException("Python alpha does not match epsilon/steps.");
+                throw new IllegalStateException("Python alpha does not match min(eps, factor*eps/steps).");
             }
         }
         int savedLinf = metadataInt(json, "saved_linf_pixels");
@@ -1012,6 +1015,12 @@ public final class MDIPGuidedAttack {
         Matcher matcher = pattern.matcher(json);
         if (!matcher.find()) throw new IllegalStateException("Metadata missing integer: " + key);
         return Integer.parseInt(matcher.group(1));
+    }
+
+    /** I-FGSM step size: min(eps, factor * eps / steps), eps in [0,1] units. */
+    static double expectedAlpha(int epsilon, int steps, double factor) {
+        double eps = epsilon / 255.0;
+        return Math.min(eps, factor * eps / steps);
     }
 
     private static double metadataDouble(String json, String key) {

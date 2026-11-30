@@ -98,13 +98,26 @@ def provenance(db_path):
     return out
 
 
+def archived_manifests(path):
+    """All archived export manifests: the first cohort plus later dated cohorts
+    (submission_manifest_*.csv) written by MDIPImageExporter in other databases."""
+    return [path] + sorted(path.parent.glob(path.stem + "_*" + path.suffix))
+
+
 def archived_provenance(path):
-    """Historical export manifest, not a replacement for a populated live database."""
+    """Historical export manifests, not a replacement for a populated live database."""
+    out = {}
+    for manifest in archived_manifests(path):
+        out.update(_archived_rows(manifest, out))
+    return out
+
+
+def _archived_rows(path, seen):
     out = {}
     with path.open(encoding="utf-8-sig", newline="") as fp:
         for row in csv.DictReader(fp):
             name = row["filename"]
-            if name in out:
+            if name in out or name in seen:
                 raise ValueError("duplicate archived filename: " + name)
             if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
                 raise ValueError("invalid archived SHA-256: " + name)

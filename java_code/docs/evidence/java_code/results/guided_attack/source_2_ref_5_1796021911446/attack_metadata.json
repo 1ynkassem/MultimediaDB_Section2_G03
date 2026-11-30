@@ -1,0 +1,120 @@
+{
+  "method": "ifgsm",
+  "source_label": "car",
+  "target_label": "bird",
+  "source_confidence_before": 0.9245776534080505,
+  "reference_target_confidence": 0.9024736285209656,
+  "source_confidence_after": 0.0,
+  "target_confidence_after": 0.954124391078949,
+  "success": true,
+  "attack_outcome": "TARGETED_SUCCESS",
+  "actual_label": "bird",
+  "actual_confidence": 0.954124391078949,
+  "epsilon_pixels": 8,
+  "saved_linf_pixels": 8,
+  "steps": 10,
+  "alpha": 0.003137254901960784,
+  "seed": 42,
+  "deterministic_algorithms": true,
+  "torch_num_threads": 8,
+  "python_version": "3.11.9",
+  "numpy_version": "1.26.4",
+  "torch_version": "2.5.1+cpu",
+  "poisoned_sha256": "1bd89493e422e626bb0dcf86caa790b7200f851282dd17c8bb3a16aeeeef8faf",
+  "guide_weight": 0.05,
+  "guide_method": "MSE between target-class YOLO score vectors across prediction anchors",
+  "source_sha256": "dde462c27436d5119cb52ed0a084d6b96be70f824fd071579aeb82ff83a6790c",
+  "reference_sha256": "3d62372c9d039211e91b67808bc848fd403e028cebc4e59b1f3d450f6847b2c6",
+  "reference_640_sha256": "2cdb55e50c7bda8a7b4ff6cce3a36b44c087ee53ca170af46a94e7969764d50f",
+  "reference_letterbox": {
+    "original_width": 640,
+    "original_height": 640,
+    "scale": 1.0,
+    "pad_x": 0,
+    "pad_y": 0
+  },
+  "reference_bbox_640": [
+    228.9764404296875,
+    158.22596740722656,
+    528.0463256835938,
+    498.4931640625
+  ],
+  "reference_bbox_original": [
+    228.9764404296875,
+    158.22596740722656,
+    528.0463256835938,
+    498.4931640625
+  ],
+  "saved_image_shape": [
+    640,
+    640,
+    3
+  ],
+  "model_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "psnr_db": 39.84256417915516,
+  "psnr_is_infinite": false,
+  "ssim": 0.9225578166347441,
+  "runtime_ms": 15156.3,
+  "step_log": [
+    {
+      "step": 1,
+      "source_raw": 0.9245776534080505,
+      "target_raw": 1.3740614122070838e-05,
+      "guide_loss": 0.0007353523396886885
+    },
+    {
+      "step": 2,
+      "source_raw": 0.282937228679657,
+      "target_raw": 9.29978250496788e-06,
+      "guide_loss": 0.0007352958782576025
+    },
+    {
+      "step": 3,
+      "source_raw": 0.00011299826292088255,
+      "target_raw": 3.14914905175101e-05,
+      "guide_loss": 0.0007353203254751861
+    },
+    {
+      "step": 4,
+      "source_raw": 7.946944435843761e-09,
+      "target_raw": 0.00020026345737278461,
+      "guide_loss": 0.0007352828979492188
+    },
+    {
+      "step": 5,
+      "source_raw": 1.2202120160509367e-05,
+      "target_raw": 0.023691589012742043,
+      "guide_loss": 0.0007307779160328209
+    },
+    {
+      "step": 6,
+      "source_raw": 1.371101006952813e-06,
+      "target_raw": 0.9200336337089539,
+      "guide_loss": 0.0011573516530916095
+    },
+    {
+      "step": 7,
+      "source_raw": 0.0001232914364663884,
+      "target_raw": 0.21302570402622223,
+      "guide_loss": 0.000698490533977747
+    },
+    {
+      "step": 8,
+      "source_raw": 6.760083692824992e-08,
+      "target_raw": 0.8427822589874268,
+      "guide_loss": 0.0008991330396384001
+    },
+    {
+      "step": 9,
+      "source_raw": 2.2931533294467954e-06,
+      "target_raw": 0.9266949892044067,
+      "guide_loss": 0.0007447542739100754
+    },
+    {
+      "step": 10,
+      "source_raw": 7.908666884759441e-05,
+      "target_raw": 0.9325956106185913,
+      "guide_loss": 0.0008797005284577608
+    }
+  ]
+}

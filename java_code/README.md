@@ -9,7 +9,7 @@ The setup scripts obtain YOLOv8n separately and initialize
 a new SQLite database. Internet access is required for
 first-time installation.
 
-The six unannotated submission images are in images/.
+The 24 unannotated submission images (8 experiments: original / attacked / repaired) are in images/.
 Archived experimental evidence is in java_code/docs/evidence/.
 These results were generated using the original populated
 development database and are not new test results from
@@ -40,7 +40,7 @@ MDIP/
 │   ├── attack/ defense/ detection/ evaluation/ tools/ utils/ tests/
 │   ├── models/yolov8n.pt
 │   ├── requirements.txt, run_final_validation.py, validate_submission.py
-├── images/         ONLY the unannotated original / attacked / repaired submission images (starts empty)
+├── images/         ONLY the unannotated original / attacked / repaired submission images (24 images, 8 experiments)
 ├── report.pdf      added by the student (not generated)
 └── 45sec_video.mp4 added by the student (not generated)
 ```
@@ -182,6 +182,15 @@ restorations of such attacks); everything else stays internal. The stored, never
 are copied as PNG (JPEG originals are converted losslessly after a pixel check). An existing different
 file with the same name is never overwritten: the GUI asks which image to submit; identical files are
 skipped. Provenance: table `export_records` and `java_code/results/export/submission_manifest.csv`.
+The submitted images come from three export cohorts made in different databases; their manifests are
+archived in `java_code/docs/evidence/java_code/results/export/` (`submission_manifest.csv`,
+`submission_manifest_20261130.csv`, `submission_manifest_20261130b.csv`, the last with
+`attack_outcomes_20261130b.csv`). `validate_submission.py` and `audit_submission_images.py` read all of them.
+
+**Attack step size.** I-FGSM uses the PGD-style step `alpha = min(eps, 2.5*eps/steps)` (`guided_attack.py
+--alpha-factor`, default 2.5, recorded as `alpha_factor` in `attack_metadata.json`). The legacy
+`alpha = eps/steps` (factor 1.0) can never move more than eps in total, so the eps-ball projection is never
+active. Reports without `alpha_factor` are validated and replayed as factor 1.0.
 No boxes, labels, grids or overlays ever go into `images/` (those stay in `java_code/results/`).
 
 ## 7. Experiments and evaluation

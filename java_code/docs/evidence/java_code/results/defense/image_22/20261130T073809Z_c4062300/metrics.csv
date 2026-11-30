@@ -1,0 +1,10 @@
+pipeline,parameters,psnr_db,ssim,output_file
+"poisoned","none",40.324285,0.959281,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\database\image_store\cb939265-155e-412a-9e23-1d3414f17515.png"
+"gaussian_k3_s0.70","kernel=3;sigma=0.70",39.283135,0.975984,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\gaussian_k3_s0.70.png"
+"gaussian_k3_s1.20","kernel=3;sigma=1.20",37.877907,0.975566,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\gaussian_k3_s1.20.png"
+"gaussian_k5_s0.70","kernel=5;sigma=0.70",38.996657,0.976219,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\gaussian_k5_s0.70.png"
+"gaussian_k5_s1.20","kernel=5;sigma=1.20",35.653950,0.971792,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\gaussian_k5_s1.20.png"
+"median_k3","kernel=3",39.430885,0.973606,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\median_k3.png"
+"median_k5","kernel=5",36.396539,0.967387,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\median_k5.png"
+"median_k7","kernel=7",34.203928,0.955365,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\median_k7.png"
+"bilateral_k5","kernel=5;sigmaSpace=2;sigmaColor=30",40.559167,0.979294,"C:\Users\user\IdeaProjects\MultimediaDB_Section2_G03\java_code\results\defense\image_22\20261130T073809Z_c4062300\bilateral_k5.png"

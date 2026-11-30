@@ -1,0 +1,9 @@
+filter,correct_label_confidence,wrong_label_confidence,recovery_status,dominant_label,dominant_confidence,attack_outcome
+bilateral_k5.png,0.921211,0.000000,RECOVERED,person,0.921211,TARGETED_SUCCESS
+gaussian_k3_s0.70.png,0.826377,0.997827,MIXED,umbrella,0.997827,TARGETED_SUCCESS
+gaussian_k3_s1.20.png,0.909465,0.030797,RECOVERED,person,0.909465,TARGETED_SUCCESS
+gaussian_k5_s0.70.png,0.864341,0.994094,MIXED,umbrella,0.994094,TARGETED_SUCCESS
+gaussian_k5_s1.20.png,0.922584,0.000000,RECOVERED,person,0.922584,TARGETED_SUCCESS
+median_k3.png,0.907954,0.065637,RECOVERED,person,0.907954,TARGETED_SUCCESS
+median_k5.png,0.915323,0.000000,RECOVERED,person,0.915323,TARGETED_SUCCESS
+median_k7.png,0.900367,0.000000,RECOVERED,person,0.900367,TARGETED_SUCCESS

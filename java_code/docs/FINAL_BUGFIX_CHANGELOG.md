@@ -1,5 +1,12 @@
 # MDIP GitHub final release V5 — change log
 
+## Three additional experiments and multi-cohort provenance (30 Nov 2026)
+
+- Added car -> bird, cat -> teddy bear and person -> umbrella (9 images, all TARGETED_SUCCESS at eps 8/255, all RECOVERED). The earlier 15 images are unchanged: 24 images, 8 experiments.
+- `validate_submission.py` and `audit_submission_images.py` read every archived manifest (`submission_manifest*.csv`); attack outcomes of dated cohorts are keyed by file name. Cohorts without archived parameters are checked against eps <= 8/255 and reported as such.
+- Re-applied the PGD-style I-FGSM step `alpha = min(eps, 2.5*eps/steps)` (`--alpha-factor`, recorded as `alpha_factor`); legacy reports validate and replay as 1.0. Needed for person -> umbrella (person stayed >= 68% with factor 1.0 even at 100 steps). Three checks restored in `MDIPAttackMetadataSmoke`.
+- Difference maps (x10) for all 8 experiments in `docs/evidence/submission_image_audit/`.
+
 ## Windows compatibility patch (applied to V5 (3))
 
 - Close Python SQLite connections with `contextlib.closing` after transaction commit/rollback, in active tools and the regression fixtures. Close on exceptional recovery-aggregation paths as well.

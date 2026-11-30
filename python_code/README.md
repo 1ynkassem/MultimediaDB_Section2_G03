@@ -9,7 +9,7 @@ The setup scripts obtain YOLOv8n separately and initialize
 a new SQLite database. Internet access is required for
 first-time installation.
 
-The six unannotated submission images are in images/.
+The 24 unannotated submission images (8 experiments: original / attacked / repaired) are in images/.
 Archived experimental evidence is in java_code/docs/evidence/.
 These results were generated using the original populated
 development database and are not new test results from

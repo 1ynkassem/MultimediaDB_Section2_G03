@@ -2,7 +2,7 @@
 
 This is a pixel/evidence audit, not a rerun of the detector or proof of visual
 imperceptibility. Reconstructs absolute difference maps (x10) and compares their
-decoded pixels to the archived maps. Never edits the six submission images.
+decoded pixels to the archived maps. Never edits the submission images.
 """
 import argparse
 import csv
@@ -69,8 +69,28 @@ def read_rows(path):
         return list(csv.DictReader(f))
 
 
+def manifest_cohorts(repo):
+    """First cohort (MANIFEST + OUTCOMES) plus dated cohorts submission_manifest_<tag>.csv,
+    each with an optional attack_outcomes_<tag>.csv keyed by attacked filename."""
+    first = repo / MANIFEST
+    cohorts = [(first, repo / OUTCOMES, "image_id")]
+    for m in sorted(first.parent.glob(first.stem + "_*" + first.suffix)):
+        tag = m.stem[len(first.stem) + 1:]
+        cohorts.append((m, m.parent / f"attack_outcomes_{tag}.csv", "filename"))
+    return cohorts
+
+
 def audit(repo, output, require_maps=True):
-    rows = read_rows(repo / MANIFEST)
+    rows, outcomes = [], {}
+    for manifest, outcome_path, key in manifest_cohorts(repo):
+        cohort = read_rows(manifest)
+        rows += cohort
+        if outcome_path.is_file():
+            by_key = {r[key]: r for r in read_rows(outcome_path) if r["attack_outcome"] == "TARGETED_SUCCESS"}
+            for r in cohort:
+                rec = by_key.get(r["filename"] if key == "filename" else r["image_id"])
+                if r["kind"] == "ATTACKED" and rec is not None:
+                    outcomes[r["filename"]] = rec
     if not rows or len({r["filename"] for r in rows}) != len(rows):
         raise ValueError("Missing or duplicate export manifest entries")
     actual = {p.name for p in (repo / "images").iterdir() if p.is_file() and p.suffix.lower() == ".png"}
@@ -82,22 +102,22 @@ def audit(repo, output, require_maps=True):
         if path.parent != repo / "images" or sha256(path) != row["sha256"]:
             raise ValueError(f"Export SHA-256 mismatch: {path.name}")
         exports[row["filename"]] = read_rgb(path)
-    outcomes = {r["image_id"]: r for r in read_rows(repo / OUTCOMES)
-                if r["attack_outcome"] == "TARGETED_SUCCESS"}
     output.mkdir(parents=True, exist_ok=True)
     cases = []
     for row in rows:
         if row["kind"] != "ATTACKED":
             continue
-        rec = outcomes[row["image_id"]]
+        rec = outcomes.get(row["filename"])
         original_name = row["filename"].split("_to_", 1)[0] + ".png"
         if original_name not in exports:
             raise ValueError("Missing clean image for " + row["filename"])
-        if rec["source_label"] != row["original_label"] or rec["intended_target"] != row["result_label"]:
+        if rec is not None and (rec["source_label"] != row["original_label"]
+                                or rec["intended_target"] != row["result_label"]):
             raise ValueError("Archived attack labels disagree: " + row["filename"])
-        eps = int(float(rec["epsilon_pixels"]))
+        # Without archived attack parameters, check against the PDF bound (epsilon <= 8/255).
+        eps = int(float(rec["epsilon_pixels"])) if rec is not None else 8
         stats, diff = evaluate_pair(exports[original_name], exports[row["filename"]], eps)
-        key = row["original_label"] + "_to_" + row["result_label"]
+        key = (row["original_label"] + "_to_" + row["result_label"]).replace(" ", "-")
         name = key + "_difference_x10.png"
         archived = repo / MAPS / name
         if require_maps and not archived.is_file():
@@ -107,8 +127,12 @@ def audit(repo, output, require_maps=True):
         Image.fromarray(diff).save(output / name)
         cases.append(dict(case=key, clean=original_name, poisoned=row["filename"],
                           clean_sha256=sha256(repo / "images" / original_name),
-                          poisoned_sha256=row["sha256"], seed=int(rec["seed"]),
-                          steps=int(rec["steps"]), **stats,
+                          poisoned_sha256=row["sha256"],
+                          seed=int(rec["seed"]) if rec is not None else None,
+                          steps=int(rec["steps"]) if rec is not None else None,
+                          attack_parameters=("archived" if rec is not None else
+                                             "not archived; checked against PDF bound 8/255"),
+                          **stats,
                           archived_map_matches_pixels=archived.is_file(),
                           visual_review="Not established by this numerical audit"))
     if not cases:
