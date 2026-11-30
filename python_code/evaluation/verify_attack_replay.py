@@ -49,6 +49,9 @@ def main():
         if value is not None and int(value)!=int(metadata[name]):
             raise RuntimeError(f'Corrupt/inconsistent DB and JSON {name}: {value} != {metadata[name]}')
     seed=int(metadata['seed']); steps=int(metadata['steps']); epsilon=int(metadata['epsilon_pixels'])
+    method=metadata.get('method','ifgsm')
+    if method not in ('ifgsm','targeted-noise'):
+        raise ValueError('Unknown recorded attack method: '+str(method))
     model=Path(row['model_path']); model=model if model.is_absolute() else root/model
     for name,p in [('source',source),('reference',reference),('model',model)]:
         if not p.is_file():raise FileNotFoundError(f'{name}: {p}')
@@ -65,8 +68,7 @@ def main():
         command=[sys.executable,str(script),'--model',str(model),
                  '--source',str(source),'--reference',str(reference),
                  '--source-label',str(clean),'--target-label',str(row['target_label']),
-                 '--epsilon',str(epsilon),'--steps',str(steps),'--seed',str(seed),
-                 '--alpha-factor',str(float(metadata.get('alpha_factor',1.0))),
+                 '--epsilon',str(epsilon),'--steps',str(steps),'--seed',str(seed),'--method',method,
                  '--output',str(output)]
         print('Replaying attack in a temporary directory. Live SQLite is read-only.')
         proc=subprocess.run(command,cwd=root,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding="utf-8",errors="replace",

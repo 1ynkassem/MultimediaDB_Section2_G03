@@ -1,4 +1,0 @@
-case,source_label,target,status,error,actual_label,actual_confidence,linf,psnr_db,ssim
-cal_001,bottle,dining table,INVALID_ATTACK,INVALID_ATTACK: No reliable source object was detected.,,,,,
-cal_002,dining table,elephant,UNSUCCESSFUL_PERTURBATION,,cat,0.022069841623306274,8,39.77512810671339,0.9338396297262127
-cal_003,elephant,bottle,INVALID_ATTACK,INVALID_ATTACK: Selected reference does not reliably contain the target object.,,,,,

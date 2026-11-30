@@ -1,5 +1,9 @@
 # MDIP V5 — requirements traceability and grading audit
 
+> Historical development-cohort audit. For the submitted 29 November evidence and
+> current software-only checks, see [SOFTWARE_CLOSEOUT.md](SOFTWARE_CLOSEOUT.md).
+> Do not combine the old cohort counts below with the final archived CSV/JSON files.
+
 Reference: *MDIP_2026_2027_project (3).pdf* (Dr. Jihad Al Akl) plus his GitHub-structure and
 image-naming instructions. **M** = mandatory (doctor), **E** = optional engineering improvement.
 Evidence IDs refer to `TEST_RESULTS.md` (T-numbers, sections §).

@@ -1,3 +1,20 @@
+
+## Final submission packaging - Group 03
+
+The pretrained YOLOv8n weights and full image dataset
+are intentionally excluded according to the instructor's
+submission requirements.
+
+The setup scripts obtain YOLOv8n separately and initialize
+a new SQLite database. Internet access is required for
+first-time installation.
+
+The six unannotated submission images are in images/.
+Archived experimental evidence is in java_code/docs/evidence/.
+These results were generated using the original populated
+development database and are not new test results from
+the empty submission database.
+
 # python_code — YOLOv8, attacks, evaluation and validation
 
 Main documentation: `../java_code/README.md`. This folder holds the Python half of MDIP.

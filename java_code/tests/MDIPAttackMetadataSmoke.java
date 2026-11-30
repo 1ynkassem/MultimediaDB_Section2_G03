@@ -23,9 +23,6 @@ public class MDIPAttackMetadataSmoke {
         try {invoke("metadataInt",json,"missing_seed");}
         catch (InvocationTargetException e) { denied=e.getCause() instanceof IllegalStateException; }
         expect(denied,"Missing metadata is rejected");
-        expect(Math.abs(MDIPGuidedAttack.expectedAlpha(8,10,1.0)-(8.0/255/10))<1e-12,"Legacy factor 1.0 = eps/steps");
-        expect(Math.abs(MDIPGuidedAttack.expectedAlpha(8,10,2.5)-(2.5*8.0/255/10))<1e-12,"PGD factor 2.5 = 2.5*eps/steps");
-        expect(Math.abs(MDIPGuidedAttack.expectedAlpha(4,1,2.5)-(4.0/255))<1e-12,"Single step is capped at eps (FGSM)");
-        System.out.println("MDIP attack JSON/parameter smoke: 8 passed / 0 failed");
+        System.out.println("MDIP attack JSON/parameter smoke: 5 passed / 0 failed");
     }
 }

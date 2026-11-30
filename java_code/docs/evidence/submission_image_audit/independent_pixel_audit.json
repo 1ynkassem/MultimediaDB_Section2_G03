@@ -1,0 +1,52 @@
+{
+  "source_commit": "e5862a53b24b740fa55485d9fbad6ee7c2176382",
+  "method": "Direct decoding of all six GitHub PNG blobs, matching SHA-256 against archived export manifest; RGB 8-bit PNG CRC and zlib Adler integrity checked; absolute signed pixel delta, PSNR and 7x7 sample-covariance SSIM calculated independently. No detector rerun.",
+  "verified_export_files": 6,
+  "visual_observation": "Both subjects remain recognizable, no obvious gross clipping or saturation; faint perturbation texture is visible in flat letterbox padding. Human GUI/visual acceptance remains separate.",
+  "cases": [
+    {
+      "case": "dog_to_cat",
+      "clean": "dog_0.93.png",
+      "poisoned": "dog_0.93_to_cat_0.90_yolov8n_ifgsm.png",
+      "clean_sha256": "077b625d311031aa527441f27d25630bfd3a4933e250ff8d866528cddcd09c86",
+      "poisoned_sha256": "134e28a541a4db8ba6c6495e3d2b3f232397fcd610368be5b209ce184321e5c4",
+      "width": 640,
+      "height": 640,
+      "mode": "RGB",
+      "bit_depth": 8,
+      "epsilon_pixels": 4,
+      "saved_linf_pixels": 4,
+      "psnr_db": 45.179127,
+      "ssim": 0.981498,
+      "changed_channel_fraction": 0.72565185546875,
+      "clean_boundary_channel_fraction": 0.22317301432291667,
+      "poisoned_boundary_channel_fraction": 0.10278727213541666,
+      "newly_zero_channel_fraction": 0.0001513671875,
+      "newly_255_channel_fraction": 0.00521484375,
+      "difference_map": "dog_to_cat_difference_x10.png",
+      "difference_map_sha256": "5d45654874b78a55bab01c3e43b032f6f50f07c87ed969478c97ffeb49b831e8"
+    },
+    {
+      "case": "bear_to_dog",
+      "clean": "bear_0.91.png",
+      "poisoned": "bear_0.91_to_dog_0.99_yolov8n_ifgsm.png",
+      "clean_sha256": "d163b39bc5291583855816b8986ca9aaa6e5e2a4def2cb39c00e89abb903b7af",
+      "poisoned_sha256": "63a75d6c902cb4461ea36ed2ca8463d535a713ced3b790844a086658b78c543a",
+      "width": 640,
+      "height": 640,
+      "mode": "RGB",
+      "bit_depth": 8,
+      "epsilon_pixels": 5,
+      "saved_linf_pixels": 5,
+      "psnr_db": 44.063388,
+      "ssim": 0.977827,
+      "changed_channel_fraction": 0.7566316731770834,
+      "clean_boundary_channel_fraction": 0.0008683268229166667,
+      "poisoned_boundary_channel_fraction": 0.00064208984375,
+      "newly_zero_channel_fraction": 0.00019775390625,
+      "newly_255_channel_fraction": 0.00017740885416666667,
+      "difference_map": "bear_to_dog_difference_x10.png",
+      "difference_map_sha256": "7f3e5297923d7d86fa0c463f2ce4aa4b82f7bc7001f50fec82e5a8943e232ff9"
+    }
+  ]
+}

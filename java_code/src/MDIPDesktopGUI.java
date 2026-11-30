@@ -744,7 +744,7 @@ public final class MDIPDesktopGUI extends JFrame {
                 "Tries Gaussian and median filters on a poisoned "
                         + "image and keeps the one that restores "
                         + "the original YOLO label.",
-                "Click PREVIEW ALL SEVEN FILTERS first. If a filter "
+                "Click PREVIEW ALL EIGHT FILTERS first. If a filter "
                         + "recovers the image, click SAVE ONLY "
                         + "VERIFIED RECOVERY to keep it.",
                 "RECOVERED or NOT RECOVERED, the chosen filter, "
@@ -756,7 +756,7 @@ public final class MDIPDesktopGUI extends JFrame {
         addRow(
                 p,
                 action(
-                        "5. PREVIEW ALL SEVEN FILTERS",
+                        "5. PREVIEW ALL EIGHT FILTERS",
                         true,
                         () -> restore(false)
                 )

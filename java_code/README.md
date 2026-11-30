@@ -1,3 +1,25 @@
+
+## Final submission packaging - Group 03
+
+The pretrained YOLOv8n weights and full image dataset
+are intentionally excluded according to the instructor's
+submission requirements.
+
+The setup scripts obtain YOLOv8n separately and initialize
+a new SQLite database. Internet access is required for
+first-time installation.
+
+The six unannotated submission images are in images/.
+Archived experimental evidence is in java_code/docs/evidence/.
+These results were generated using the original populated
+development database and are not new test results from
+the empty submission database.
+
+For the current software-only checks, see [SOFTWARE_CLOSEOUT.md](docs/SOFTWARE_CLOSEOUT.md).
+Use `python python_code/validate_submission.py --mode software-package` and
+`python python_code/evaluation/audit_submission_images.py` to validate the committed
+software and actual image evidence without report/video or the excluded development DB.
+
 # MDIP — Adversarial Image Poisoning, Defensive Restoration & Multimedia Indexing
 
 Course project for Dr. Jihad Al Akl (MDIP 2026/2027). V5 release, organised the way the doctor
@@ -8,7 +30,7 @@ MDIP/
 ├── java_code/      Java 17 + Swing GUI, image processing, SQLite database, CBIR, diagnosis, export
 │   ├── src/            all Java sources (MDIPDesktopGUI = the application)
 │   ├── tests/          Java algorithm tests (run by python_code/run_final_validation.py)
-│   ├── database/       mdip.sqlite (populated with the validated experiment: 33 images, 7 attacks, 2 restorations) + image store
+│   ├── database/       mdip.sqlite (empty, initialised schema) and the image store created at runtime
 │   ├── results/        internal experiment outputs (filter runs, grids, edge maps, export manifest)
 │   ├── scripts/        setup / start / validation launchers (Windows .ps1, Linux/macOS .sh)
 │   ├── docs/           changelog, test results, requirement traceability, acceptance checklist
@@ -18,7 +40,7 @@ MDIP/
 │   ├── attack/ defense/ detection/ evaluation/ tools/ utils/ tests/
 │   ├── models/yolov8n.pt
 │   ├── requirements.txt, run_final_validation.py, validate_submission.py
-├── images/         ONLY the unannotated original / attacked / repaired submission images (6 exported images)
+├── images/         ONLY the unannotated original / attacked / repaired submission images (starts empty)
 ├── report.pdf      added by the student (not generated)
 └── 45sec_video.mp4 added by the student (not generated)
 ```
@@ -239,13 +261,6 @@ scripts: test them by hand with `docs/FINAL_ACCEPTANCE_CHECKLIST.md`.
 | `Cannot locate project root` only in a folder with accents/Arabic letters (Linux/macOS) | Java needs a UTF-8 locale: `export LANG=C.UTF-8` (the .sh scripts do this when no locale is set) |
 
 `.gitignore` excludes virtual environments, caches, build output, database backups, the runtime
-image store and intermediate results by default, but this submission deliberately re-includes
-(`!` rules at the end of `.gitignore`) the populated `mdip.sqlite`, its `image_store/`,
-`gui_prepared/` and the `results/` folders, so the reported experiment can be audited and replayed.
-To start from scratch, delete `java_code/database/mdip.sqlite` and the image store; the schema is
-recreated on the next launch.
-
-**Attack step size.** I-FGSM uses the PGD-style step `alpha = min(ε, 2.5·ε/steps)` (option
-`--alpha-factor`, default 2.5). The earlier `alpha = ε/steps` (factor 1.0) could never move more than
-ε in total, so the projection onto the ε-ball was never active. The 7 stored attacks were made with
-factor 1.0; their reports carry no `alpha_factor` field and are validated and replayed as 1.0.
+image store and intermediate results; `images/.gitkeep` keeps the empty submission folder in Git.
+Commit `java_code/database/mdip.sqlite` only in its empty initialised state (stored image files are
+not committed).

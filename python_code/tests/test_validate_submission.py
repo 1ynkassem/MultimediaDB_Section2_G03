@@ -115,6 +115,38 @@ class SubmissionValidationTests(unittest.TestCase):
         code, s = self.run_tool()
         self.assertEqual(self.status(s, "top level contains only"), ["FAIL"])
 
+    def test_software_package_accepts_archived_provenance_without_model_or_db(self):
+        import csv
+        rows = []
+        entries = [("dog_0.95.png", (1, 2, 3), "ORIGINAL", 0.95, "dog", "", "dog", "", ""),
+                   ("dog_0.95_to_cat_0.87_yolov8n_ifgsm.png", (4, 5, 6), "ATTACKED", 0.87, "dog", "cat", "cat", "yolov8n", "ifgsm"),
+                   ("dog_cat_dog_0.93_median5x5.png", (7, 8, 9), "REPAIRED", 0.93, "dog", "cat", "dog", "", "median5x5")]
+        for index, (name, colour, kind, conf, orig, attacked, result, model, algo) in enumerate(entries, 1):
+            p = self.image(name, colour, record=False)
+            rows.append(dict(filename=name, kind=kind, image_id=index, original_label=orig,
+                             attacked_label=attacked, result_label=result, confidence=conf,
+                             model=model, algorithm=algo, sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+        manifest = self.repo / vs.ARCHIVED_MANIFEST
+        manifest.parent.mkdir(parents=True)
+        with manifest.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        self.db.unlink()
+        (self.repo / "python_code/models/yolov8n.pt").unlink()
+        for name in ("java_code/README.md", "python_code/README.md", "python_code/evaluation/audit_submission_images.py",
+                     "java_code/scripts/SETUP_WINDOWS.ps1", "java_code/scripts/setup_unix.sh"):
+            p = self.repo / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("YOLO('yolov8n.pt')")
+        code, summary = self.run_tool("software-package")
+        self.assertEqual((code, summary["overall"]), (0, "PASS"), summary)
+        self.assertFalse(self.status(summary, "report.pdf"))
+        (self.repo / "images/dog_0.95.png").unlink()
+        code, summary = self.run_tool("software-package")
+        self.assertEqual(code, 1)
+        self.assertEqual(self.status(summary, "all archived submission files"), ["FAIL"])
+
     def test_patterns_match_java_exporter(self):
         java = (_PY.parent / "java_code/src/MDIPImageExporter.java").read_text(encoding="utf-8")
         self.assertIn('LABEL = "[a-z0-9]+(?:-[a-z0-9]+)*"', java)

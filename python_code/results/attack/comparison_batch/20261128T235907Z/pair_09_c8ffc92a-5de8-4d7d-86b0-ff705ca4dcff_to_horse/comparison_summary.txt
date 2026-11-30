@@ -1,3 +1,0 @@
-targeted-noise: outcome UNSUCCESSFUL_PERTURBATION; actual region label dog (0.8567941188812256); target confidence 0; L-inf 4/255; PSNR 39.900877211193716 dB; SSIM 0.9333338281879228; runtime 2727.1 ms
-ifgsm: outcome UNINTENDED_MISCLASSIFICATION; actual region label teddy bear (0.5037459135055542); target confidence 0; L-inf 4/255; PSNR 44.84531874077759 dB; SSIM 0.9798308470138372; runtime 3617.6 ms
-Verdict for this pair: Neither method reached a verified targeted flip on this pair. One pair is not representative; aggregate several pairs with run_comparison_batch.py.

@@ -129,25 +129,25 @@ def java_unit_tests(v, build):
 
 def gui_smoke(v, build):
     driver = sqlite_driver()
+    for case in INTERACTIVE:
+        v.add(case, "NOT VERIFIED", "requires documented human acceptance (FINAL_ACCEPTANCE_CHECKLIST.md)")
     if not driver:
-        v.add("GUI smoke test (automated clicks)", "SKIPPED", "needs the SQLite JDBC driver", required=False)
+        v.add("GUI smoke test (automated clicks)", "SKIPPED", "needs the SQLite JDBC driver", required=True)
         return
     cmd = ["java", "-cp", os.pathsep.join([str(build), driver]), "MDIPGuiSmokeTest"]
     if platform.system() == "Linux" and not os.environ.get("DISPLAY"):
         if not shutil.which("xvfb-run"):
-            v.add("GUI smoke test (automated clicks)", "SKIPPED", "no display and no xvfb-run", required=False)
+            v.add("GUI smoke test (automated clicks)", "SKIPPED", "no display and no xvfb-run", required=True)
             return
         cmd = ["xvfb-run", "-a"] + cmd
     with tempfile.TemporaryDirectory() as td:
         root = Path(td) / "repo"
         (root / "java_code/database").mkdir(parents=True)
         (root / "java_code/pom.xml").write_text("<project/>")
-        r = v.run("GUI smoke test (automated clicks)", cmd, cwd=root, timeout=600, required=False)
+        r = v.run("GUI smoke test (automated clicks)", cmd, cwd=root, timeout=600, required=True)
     if r is not None:
         v.add("GUI smoke test (automated clicks)", "PASS" if r.returncode == 0 else "FAIL",
-              (r.stdout + r.stderr).strip()[-600:], required=False)
-    for case in INTERACTIVE:
-        v.add(case, "NOT VERIFIED", "needs a person clicking the real dialogs (FINAL_ACCEPTANCE_CHECKLIST.md)")
+              (r.stdout + r.stderr).strip()[-600:], required=True)
 
 
 def python_tests(v):
@@ -162,10 +162,16 @@ def python_tests(v):
     out = r.stdout + r.stderr
     m = re.search(r"Ran (\d+) tests?", out)
     skipped = re.findall(r"^(test\S+) \(([^)]*)\)\s*(?:\n[^\n]*?)?\.\.\. skipped '?([^'\n]*)", out, re.M)
-    detail = f"{m.group(1) if m else '?'} tests, {len(skipped)} skipped"
+    summary_skips = re.search(r"\bskipped=(\d+)\b", out)
+    n_skipped = int(summary_skips.group(1)) if summary_skips else len(skipped)
+    detail = f"{m.group(1) if m else '?'} tests, {n_skipped} skipped"
     if r.returncode != 0:
         fails = re.findall(r"^(?:FAIL|ERROR): (.*)$", out, re.M)
         v.add("python regression + Java/SQLite integration tests", "FAIL", detail + "; " + "; ".join(fails[:10]))
+    elif not m or int(m.group(1)) == 0:
+        v.add("python regression + Java/SQLite integration tests", "FAIL", "No tests executed")
+    elif n_skipped:
+        v.add("python regression + Java/SQLite integration tests", "NOT VERIFIED", detail)
     else:
         v.add("python regression + Java/SQLite integration tests", "PASS", detail)
     if skipped:

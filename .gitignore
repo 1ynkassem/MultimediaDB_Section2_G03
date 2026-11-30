@@ -63,3 +63,16 @@ Thumbs.db
 !python_code/results/
 !python_code/results/**
 
+
+# Doctor's final submission requirements
+*.pt
+*.pth
+*.onnx
+java_code/database/*.sqlite
+java_code/database/*.sqlite-*
+java_code/database/image_store/
+java_code/database/gui_prepared/
+java_code/database/clean_controls/
+java_code/database/qa_holdout/
+java_code/results/
+python_code/results/

@@ -1,11 +1,5 @@
 # MDIP GitHub final release V5 — change log
 
-## Attack step-size and documentation fixes
-
-- I-FGSM step size is now PGD-style: `alpha = min(eps, 2.5*eps/steps)` (`guided_attack.py --alpha-factor`, default 2.5). The old `eps/steps` could not use the full L∞ budget. The value is recorded as `alpha_factor` in `attack_metadata.json`.
-- Java (`MDIPGuidedAttack`) validates alpha against `min(eps, factor*eps/steps)`, using factor 1.0 for older reports without `alpha_factor`; `verify_attack_replay.py` passes the recorded factor so the 7 stored attacks still replay byte-identically. Three new checks in `MDIPAttackMetadataSmoke`.
-- README and TEST_RESULTS no longer describe the committed database and `images/` as empty.
-
 ## Windows compatibility patch (applied to V5 (3))
 
 - Close Python SQLite connections with `contextlib.closing` after transaction commit/rollback, in active tools and the regression fixtures. Close on exceptional recovery-aggregation paths as well.

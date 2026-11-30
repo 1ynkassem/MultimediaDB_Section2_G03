@@ -13,6 +13,7 @@ PY_BOOT="$(command -v python3.11 || command -v python3)"
 [ -x python_code/.venv/bin/python ] || "$PY_BOOT" -m venv python_code/.venv
 python_code/.venv/bin/python -m pip install -r python_code/requirements.txt
 python_code/.venv/bin/python -c "import torch, torchvision, ultralytics, cv2, skimage; print('Python dependencies OK; CUDA:', torch.cuda.is_available())"
+python_code/.venv/bin/python -c "from pathlib import Path; import os; from ultralytics import YOLO; p=Path('python_code/models'); p.mkdir(parents=True, exist_ok=True); os.chdir(p); YOLO('yolov8n.pt')"
 mvn -q -f java_code/pom.xml compile
 mvn -q -f java_code/pom.xml exec:java -Dexec.mainClass=MDIPDatabase -Dexec.args=init
 echo "Setup complete. Start the GUI with: bash java_code/scripts/start_gui.sh"

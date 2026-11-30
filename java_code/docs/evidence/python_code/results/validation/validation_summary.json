@@ -1,0 +1,214 @@
+{
+  "tool": "run_final_validation",
+  "mode": "experiments",
+  "generated_utc": "2026-11-29T00:24:35.110692+00:00",
+  "platform": "Windows 10 AMD64",
+  "python": "3.11.9",
+  "seconds": 146.3,
+  "overall": "INCOMPLETE",
+  "exit_code": 2,
+  "counts": {
+    "PASS": 28,
+    "NOT VERIFIED": 5
+  },
+  "items": [
+    {
+      "check": "python interpreter",
+      "status": "PASS",
+      "detail": "3.11.9 on Windows AMD64",
+      "required": true
+    },
+    {
+      "check": "java >= 17",
+      "status": "PASS",
+      "detail": "java version \"24.0.2\" 2025-07-15",
+      "required": true
+    },
+    {
+      "check": "javac >= 17",
+      "status": "PASS",
+      "detail": "javac 24.0.2",
+      "required": true
+    },
+    {
+      "check": "maven available",
+      "status": "PASS",
+      "detail": "USER_HOME\\AppData\\Local\\Programs\\Apache\\Maven\\apache-maven-3.9.16\\bin\\mvn.CMD",
+      "required": false
+    },
+    {
+      "check": "SQLite JDBC driver",
+      "status": "PASS",
+      "detail": "USER_HOME\\.m2\\repository\\org\\xerial\\sqlite-jdbc\\3.54.1.0\\sqlite-jdbc-3.54.1.0.jar;USER_HOME\\.m2\\repository\\org\\slf4j\\slf4j-api\\2.0.17\\slf4j-api-2.0.17.jar",
+      "required": false
+    },
+    {
+      "check": "python dependencies import (USER_HOME\\Downloads\\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\\MDIP\\python_code\\.venv\\Scripts\\python.exe)",
+      "status": "PASS",
+      "detail": "OK\ncuda False",
+      "required": true
+    },
+    {
+      "check": "local YOLO model python_code/models/yolov8n.pt",
+      "status": "PASS",
+      "detail": "6549796 bytes",
+      "required": true
+    },
+    {
+      "check": "java compilation (src + tests, --release 17)",
+      "status": "PASS",
+      "detail": "23 sources, 10 test classes",
+      "required": true
+    },
+    {
+      "check": "java test MDIPRegionEvidenceTest",
+      "status": "PASS",
+      "detail": "13 checks passed",
+      "required": true
+    },
+    {
+      "check": "java test MDIPMultiObjectDiagnosisTest",
+      "status": "PASS",
+      "detail": "18 checks passed",
+      "required": true
+    },
+    {
+      "check": "java test MDIPClassCBIRTest",
+      "status": "PASS",
+      "detail": "PASS: normalized histogram regardless of dimensions",
+      "required": true
+    },
+    {
+      "check": "java test MDIPFilterNumericTest",
+      "status": "PASS",
+      "detail": "41/41 filter checks passed",
+      "required": true
+    },
+    {
+      "check": "java test MDIPDescriptorV2Test",
+      "status": "PASS",
+      "detail": "11 checks passed",
+      "required": true
+    },
+    {
+      "check": "java test MDIPImageExporterNamingTest",
+      "status": "PASS",
+      "detail": "21 checks passed",
+      "required": true
+    },
+    {
+      "check": "GUI smoke test (automated clicks)",
+      "status": "PASS",
+      "detail": "ound.\nSLF4J(W): Defaulting to no-operation (NOP) logger implementation\nSLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.\nWARNING: A restricted method in java.lang.System has been called\nWARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/USER_HOME/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled",
+      "required": false
+    },
+    {
+      "check": "T44 GUI file selection",
+      "status": "NOT VERIFIED",
+      "detail": "needs a person clicking the real dialogs (FINAL_ACCEPTANCE_CHECKLIST.md)",
+      "required": true
+    },
+    {
+      "check": "T45 GUI attack confirmation",
+      "status": "NOT VERIFIED",
+      "detail": "needs a person clicking the real dialogs (FINAL_ACCEPTANCE_CHECKLIST.md)",
+      "required": true
+    },
+    {
+      "check": "T46 GUI restoration saving",
+      "status": "NOT VERIFIED",
+      "detail": "needs a person clicking the real dialogs (FINAL_ACCEPTANCE_CHECKLIST.md)",
+      "required": true
+    },
+    {
+      "check": "T62 GUI export dialogs and collision choice",
+      "status": "NOT VERIFIED",
+      "detail": "needs a person clicking the real dialogs (FINAL_ACCEPTANCE_CHECKLIST.md)",
+      "required": true
+    },
+    {
+      "check": "python regression + Java/SQLite integration tests",
+      "status": "PASS",
+      "detail": "102 tests, 0 skipped",
+      "required": true
+    },
+    {
+      "check": "SQLite integrity_check",
+      "status": "PASS",
+      "detail": "ok",
+      "required": true
+    },
+    {
+      "check": "SQLite foreign_key_check",
+      "status": "PASS",
+      "detail": "0 violations",
+      "required": true
+    },
+    {
+      "check": "V5 schema present (runs, provenance, attempts, exports, descriptors v2)",
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    {
+      "check": "descriptor versioning columns",
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    {
+      "check": "every image has a current (v2) descriptor",
+      "status": "PASS",
+      "detail": "0 missing/outdated",
+      "required": true
+    },
+    {
+      "check": "no hard-coded local machine paths",
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    {
+      "check": "verified targeted attacks recorded",
+      "status": "PASS",
+      "detail": "2 (recommended >= 2)",
+      "required": true
+    },
+    {
+      "check": "attack attempts recorded (all outcomes)",
+      "status": "PASS",
+      "detail": "28",
+      "required": true
+    },
+    {
+      "check": "noise vs I-FGSM comparison pairs registered",
+      "status": "PASS",
+      "detail": "10 (recommended >= 10)",
+      "required": true
+    },
+    {
+      "check": "complete defensive processing runs",
+      "status": "PASS",
+      "detail": "4",
+      "required": true
+    },
+    {
+      "check": "recovery parameter study (aggregate_recovery.py)",
+      "status": "PASS",
+      "detail": "Attack outcomes: {'TARGETED_SUCCESS': 2, 'UNSUCCESSFUL_PERTURBATION': 5}\nVerified targeted attacks in recovery statistics: 2; common cohort: 2; experimental (excluded) sweeps: 0\nOperating point: median_k5.png | DESCRIPTIVE_SMALL_SAMPLE",
+      "required": true
+    },
+    {
+      "check": "independent held-out anomaly evaluation",
+      "status": "PASS",
+      "detail": "9 test cases",
+      "required": true
+    },
+    {
+      "check": "Other operating systems",
+      "status": "NOT VERIFIED",
+      "detail": "this validation executed on Windows",
+      "required": false
+    }
+  ]
+}

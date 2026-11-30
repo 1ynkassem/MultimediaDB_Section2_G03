@@ -1,5 +1,0 @@
-case_id,verdict,cluster_label,cluster_score,margin,support,input_label,gaussian_label,median_label,error
-cal_001_clean,INCONCLUSIVE,car,0.231302,0.006767,1,vase,vase,vase,
-cal_002_clean,INCONCLUSIVE,dog,0.548211,0.044479,2,chair,chair,chair,
-cal_003_clean,INCONCLUSIVE,giraffe,0.475557,0.048256,1,elephant,elephant,elephant,
-cal_002_attack,INCONCLUSIVE,dog,0.538431,0.029368,2,bird,bird,chair,
