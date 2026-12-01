@@ -16,15 +16,22 @@ reconstructed from the actual clean/poisoned pairs, not produced by a new attack
 |---|---|---|---|---|---|---|---|---|
 | bear -> dog | 29 Nov | 5 | 5 | 44.06 | 0.9778 | archived | 1.0 | median 5x5 (bear 0.85) |
 | dog -> cat | 29 Nov | 4 | 4 | 45.18 | 0.9815 | archived | 1.0 | median 5x5 (dog 0.59) |
-| dog -> bird | 30 Nov | not archived | 8 | 44.00 | 0.9883 | not archived | not archived | median 5x5 (dog 0.82) |
-| giraffe -> cat | 30 Nov | not archived | 8 | 44.55 | 0.9787 | not archived | not archived | median 7x7 (giraffe 0.77) |
-| zebra -> cat | 30 Nov | not archived | 8 | 42.47 | 0.9795 | not archived | not archived | bilateral 5x5 (zebra 0.92) |
+| dog -> bird | 30 Nov | 8 | 8 | 44.00 | 0.9883 | 100 | 1.0 | median 5x5 (dog 0.82) |
+| giraffe -> cat | 30 Nov | 8 | 8 | 44.55 | 0.9787 | 100 | 1.0 | median 7x7 (giraffe 0.77) |
+| zebra -> cat | 30 Nov | 8 | 8 | 42.47 | 0.9795 | 100 | 1.0 | bilateral 5x5 (zebra 0.92) |
 | car -> bird | 30 Nov (b) | 8 | 8 | 39.84 | 0.9226 | 10 | 1.0 | median 7x7 (car 0.49) |
 | cat -> teddy bear | 30 Nov (b) | 8 | 8 | 42.72 | 0.9769 | 22 | 1.0 | gaussian 5x5 s1.2 (cat 0.93) |
 | person -> umbrella | 30 Nov (b) | 8 | 8 | 40.32 | 0.9593 | 100 | 2.5 | gaussian 5x5 s1.2 (person 0.92) |
 
-The 30 Nov cohort's attack parameters were not archived; its pairs are checked against the PDF
-bound eps <= 8/255. Cohort (b) attack parameters, filter sweeps and comparison grids are in
+The original 30 Nov cohort's attack parameters were recovered from the
+development SQLite database on 1 December 2026 and matched to the original
+submitted image SHA-256 hashes. All three experiments used seed 42,
+100 iterations, epsilon 8/255 and alpha factor 1.0.
+The original attack and restoration evidence is archived alongside
+`evidence/java_code/results/export/attack_outcomes_20261130.csv`.
+All eight submitted experiments now have archived attack parameters.
+The updated numerical audit passed for all 24 exported PNGs.
+No attacks were repeated and no submitted images were replaced. Cohort (b) attack parameters, filter sweeps and comparison grids are in
 `evidence/java_code/results/export/attack_outcomes_20261130b.csv`, `evidence/java_code/results/defense/`
 and `evidence/java_code/results/guided_attack/`. Failed cohort (b) attempts (1 unintended
 misclassification, 6 unsuccessful person -> umbrella perturbations) stay in the development DB.
@@ -58,6 +65,7 @@ Use the archived 29 November 2026 results under `docs/evidence/` for the submitt
 experiment cohort, not earlier development experiments in TEST_RESULTS.md:
 * 10 matched comparison pairs per method: I-FGSM 6/10, targeted noise 0/10.
 * 29 Nov cohort: 2/2 selected verified attacks restored by median 5x5 (SSIM 0.938334).
+* 30 Nov cohort: 3/3 verified recoveries (median 7x7, bilateral 5x5, median 5x5); original restoration evidence archived.
 * 30 Nov (b) cohort: 3/3 verified attacks restored (median 7x7, gaussian 5x5 s1.2 x2); 8-filter sweeps archived.
 * Known-reference primary diagnosis: 1 TP, 8 TN, no abstentions.
 * Unseen-image primary diagnosis: 9/9 abstentions. Not a general-purpose detector.
