@@ -76,3 +76,6 @@ java_code/database/clean_controls/
 java_code/database/qa_holdout/
 java_code/results/
 python_code/results/
+
+# IntelliJ project settings (not part of the submission)
+.idea/
