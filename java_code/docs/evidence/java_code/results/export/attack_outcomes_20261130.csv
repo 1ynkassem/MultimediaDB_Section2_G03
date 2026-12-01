@@ -1,0 +1,4 @@
+filename,image_id,source_label,intended_target,actual_region_label,actual_region_confidence,attack_outcome,target_verified,seed,steps,epsilon_pixels,alpha,saved_linf_pixels,psnr_db,ssim,source_confidence_before,source_confidence_after,reference_image_id,alpha_factor
+dog_0.80_to_bird_1.00_yolov8n_ifgsm.png,16,dog,bird,bird,0.9999833106994629,TARGETED_SUCCESS,True,42,100,8,0.00031372549019607844,8,43.997560347956195,0.9883181447007737,0.8047510981559753,0.0,10,1.0
+giraffe_0.85_to_cat_1.00_yolov8n_ifgsm.png,5,giraffe,cat,cat,0.9990150928497314,TARGETED_SUCCESS,True,42,100,8,0.00031372549019607844,8,44.55070029072466,0.9786547691519648,0.8512706160545349,0.0,1,1.0
+zebra_0.93_to_cat_1.00_yolov8n_ifgsm.png,13,zebra,cat,cat,0.9979785084724426,TARGETED_SUCCESS,True,42,100,8,0.00031372549019607844,8,42.46699075793185,0.9795053712527988,0.9308217763900757,0.0,1,1.0

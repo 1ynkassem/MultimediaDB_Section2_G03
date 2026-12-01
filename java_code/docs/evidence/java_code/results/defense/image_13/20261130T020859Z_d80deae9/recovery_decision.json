@@ -1,0 +1,7 @@
+{
+  "result_image_id": 14,
+  "selected_filter": "bilateral_k5.png",
+  "verified_recovery": true,
+  "evidence": "filter=bilateral_k5.png; zebra 0.9226; cat 0.0000; dominant zebra 0.9226; attack TARGETED_SUCCESS; region rule RECOVERED",
+  "decided_utc": "2026-11-30T02:09:48.992450900Z"
+}

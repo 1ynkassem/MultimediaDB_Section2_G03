@@ -1,0 +1,10 @@
+pipeline,parameters,psnr_db,ssim,output_file
+"poisoned","none",42.466991,0.979505,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\database\image_store\c616955b-ca25-4e9e-a370-be47b7ca34fe.png"
+"gaussian_k3_s0.70","kernel=3;sigma=0.70",32.388992,0.968600,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\gaussian_k3_s0.70.png"
+"gaussian_k3_s1.20","kernel=3;sigma=1.20",29.938686,0.952361,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\gaussian_k3_s1.20.png"
+"gaussian_k5_s0.70","kernel=5;sigma=0.70",31.898475,0.966447,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\gaussian_k5_s0.70.png"
+"gaussian_k5_s1.20","kernel=5;sigma=1.20",27.367111,0.921912,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\gaussian_k5_s1.20.png"
+"median_k3","kernel=3",31.236080,0.956520,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\median_k3.png"
+"median_k5","kernel=5",26.574059,0.893264,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\median_k5.png"
+"median_k7","kernel=7",23.843491,0.824848,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\median_k7.png"
+"bilateral_k5","kernel=5;sigmaSpace=2;sigmaColor=30",36.685401,0.978803,"C:\Users\lynnk\Downloads\MDIP_GITHUB_FINAL_RELEASE_v5 (3)\MDIP\java_code\results\defense\image_13\20261130T020859Z_d80deae9\bilateral_k5.png"

@@ -1,0 +1,7 @@
+detector,stage,edge_iou,edge_precision,edge_recall,edge_f1
+sobel,threshold,0.750159,0.981819,0.760727,0.857247
+sobel,opening,0.387771,0.986188,0.389889,0.558840
+sobel,opening_closing,0.396253,0.947379,0.405171,0.567595
+laplacian,threshold,0.031808,0.301471,0.034338,0.061654
+laplacian,opening,0.000000,,0.000000,0.000000
+laplacian,opening_closing,0.000000,,0.000000,0.000000

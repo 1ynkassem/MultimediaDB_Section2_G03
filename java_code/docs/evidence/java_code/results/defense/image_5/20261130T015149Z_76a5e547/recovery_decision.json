@@ -1,0 +1,7 @@
+{
+  "result_image_id": 6,
+  "selected_filter": "median_k7.png",
+  "verified_recovery": true,
+  "evidence": "filter=median_k7.png; giraffe 0.7746; cat 0.0000; dominant giraffe 0.7746; attack TARGETED_SUCCESS; region rule RECOVERED",
+  "decided_utc": "2026-11-30T01:52:15.544561600Z"
+}

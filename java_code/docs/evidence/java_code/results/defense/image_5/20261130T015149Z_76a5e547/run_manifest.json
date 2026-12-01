@@ -1,0 +1,14 @@
+{
+  "run_id": "20261130T015149Z_76a5e547",
+  "status": "COMPLETE",
+  "image_key": "image_5",
+  "source_image_id": 5,
+  "input_path": "java_code/database/image_store/a9e77fcb-4ae9-4d57-a285-c466a91138b4.png",
+  "input_sha256": "5b93b182455ceeadaa55995129da3df82f2b6491e3b9082c9ad1334e14e63204",
+  "clean_path": "java_code/database/image_store/723e752c-7ad7-4c43-8fd0-e527f6baf7c7.png",
+  "run_dir": "java_code/results/defense/image_5/20261130T015149Z_76a5e547",
+  "created_utc": "2026-11-30T01:51:49.692024300Z",
+  "finished_utc": "2026-11-30T01:51:56.443966700Z",
+  "error": "",
+  "pipelines": "gaussian k{3,5} x sigma{0.70,1.20}; median k{3,5,7}; bilateral k5 sigmaSpace=2 sigmaColor=30; sobel/laplacian threshold, erosion, dilation, opening, closing, contour"
+}

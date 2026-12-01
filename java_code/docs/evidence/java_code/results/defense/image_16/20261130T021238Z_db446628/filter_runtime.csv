@@ -1,0 +1,9 @@
+pipeline,runtime_ms
+gaussian_k3_s0.70,47.235
+gaussian_k3_s1.20,42.302
+gaussian_k5_s0.70,87.206
+gaussian_k5_s1.20,76.937
+median_k3,97.254
+median_k5,400.143
+median_k7,985.657
+bilateral_k5,175.164
