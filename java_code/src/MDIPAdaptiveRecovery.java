@@ -63,7 +63,17 @@ public final class MDIPAdaptiveRecovery {
 
     private MDIPAdaptiveRecovery() {}
 
+    public record Result(Path folder, String filter, double correctConfidence,
+                         double wrongConfidence, int recovered, int total,
+                         long savedImageId, boolean verified) {
+        public boolean canSave() { return recovered > 0; }
+    }
+
     public static void main(String[] args) throws Exception {
+        run(args);
+    }
+
+    public static Result run(String[] args) throws Exception {
 
         if (
                 args.length < 2
@@ -80,7 +90,7 @@ public final class MDIPAdaptiveRecovery {
                             + "[filterFolder]"
             );
 
-            return;
+            return null;
         }
 
         boolean commit =
@@ -257,7 +267,12 @@ public final class MDIPAdaptiveRecovery {
                     "No restored image will be ingested."
             );
 
-            return;
+            Candidate best = candidates.stream()
+                    .max(Comparator.comparingDouble(Candidate::correctConfidence))
+                    .orElse(null);
+            return new Result(folder, best == null ? "none" : best.filename(),
+                    best == null ? 0.0 : best.correctConfidence(),
+                    best == null ? 0.0 : best.wrongConfidence(), 0, candidates.size(), -1, false);
         }
 
         Candidate choice = recovered.get(0);
@@ -302,7 +317,8 @@ public final class MDIPAdaptiveRecovery {
                             + "was added."
             );
 
-            return;
+            return new Result(folder, choice.filename(), choice.correctConfidence(),
+                    choice.wrongConfidence(), recovered.size(), candidates.size(), -1, false);
         }
 
         // ===========================================
@@ -616,6 +632,8 @@ public final class MDIPAdaptiveRecovery {
             System.out.println(
                     "Audit saved in adaptive_restoration_runs."
             );
+            return new Result(folder, choice.filename(), recoveredConf, wrongConf,
+                    recovered.size(), candidates.size(), restoredId, verifiedRecovery);
         }
     }
 

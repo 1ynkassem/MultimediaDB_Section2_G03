@@ -95,6 +95,11 @@ public final class MDIPDesktopGUI extends JFrame {
     private volatile Path chosenImage;
     private volatile long cleanId = -1;
     private volatile long poisonedId = -1;
+    private volatile long lastAttackId = -1;
+    // Access preview state only on the Swing event-dispatch thread.
+    private long previewImageId = -1;
+    private MDIPAdaptiveRecovery.Result previewResult;
+    private JButton saveRecoveryButton;
     private volatile boolean running = false;
 
     private record Prediction(
@@ -600,17 +605,7 @@ public final class MDIPDesktopGUI extends JFrame {
                 action(
                         "NEXT: DIAGNOSE",
                         false,
-                        () -> {
-                            if (poisonedId <= 0) {
-                                alert(
-                                        "Choose an existing poisoned " +
-                                                "image or run an attack first."
-                                );
-                                return;
-                            }
-
-                            tabs.setSelectedIndex(3);
-                        }
+                        this::diagnoseLastAttacked
                 )
         );
 
@@ -652,17 +647,7 @@ public final class MDIPDesktopGUI extends JFrame {
                 action(
                         "DIAGNOSE LAST ATTACKED IMAGE",
                         false,
-                        () -> {
-                            if (poisonedId <= 0) {
-                                alert(
-                                        "No attacked image yet. Select "
-                                                + "one in Library instead."
-                                );
-                                return;
-                            }
-
-                            runDiagnosis(poisonedId);
-                        }
+                        this::diagnoseLastAttacked
                 )
         );
 
@@ -687,6 +672,27 @@ public final class MDIPDesktopGUI extends JFrame {
         return scroll(p);
     }
 
+    private void diagnoseLastAttacked() {
+        if (running) return;
+        long id = lastAttackId;
+        if (id <= 0) {
+            try (Connection db = connect();
+                 Statement st = db.createStatement();
+                 ResultSet rs = st.executeQuery("SELECT g.poisoned_image_id FROM guided_attack_runs g " +
+                         "JOIN images i ON i.id=g.poisoned_image_id WHERE i.status='poisoned' " +
+                         "ORDER BY g.id DESC LIMIT 1")) {
+                if (rs.next()) id = rs.getLong(1);
+            } catch (Exception e) { alert(describe(e)); return; }
+        }
+        if (id <= 0) { alert("No recorded attacked image. Run an attack first."); return; }
+        lastAttackId = id;
+        poisonedId = id;
+        updateWorkflowLabels();
+        refreshLibrary(id, true);
+        tabs.setSelectedIndex(3);
+        runDiagnosis(id);
+    }
+
     private Long selectedIdOrNull() {
 
         try {
@@ -707,7 +713,15 @@ public final class MDIPDesktopGUI extends JFrame {
             return;
         }
 
+        if (running) return;
         long id = idOrNull;
+        try {
+            if ("poisoned".equalsIgnoreCase(imageStatus(id))) {
+                poisonedId = id;
+                updateWorkflowLabels();
+            }
+        } catch (Exception e) { alert(describe(e)); return; }
+        diagnosisInfo.setText("Diagnosing image " + id + "...");
 
         runJob(
                 "Diagnosis",
@@ -730,7 +744,7 @@ public final class MDIPDesktopGUI extends JFrame {
 
                 PreparedStatement ps =
                         db.prepareStatement(
-                                "SELECT verdict FROM diagnoses " +
+                                "SELECT verdict, reason FROM diagnoses " +
                                         "WHERE image_id=? " +
                                         "ORDER BY id DESC LIMIT 1"
                         )
@@ -749,11 +763,24 @@ public final class MDIPDesktopGUI extends JFrame {
 
                 String verdict = rs.getString(1);
 
-                diagnosisInfo.setText(
-                        "Image " + id + " - " + verdict
-                );
-
-                routeVerdict(id, verdict);
+                String reason = rs.getString(2);
+                boolean knownPoison = "poisoned".equalsIgnoreCase(imageStatus(id));
+                diagnosisInfo.setText("Image " + id + " | stored status: " +
+                        (knownPoison ? "POISONED" : imageStatus(id)) +
+                        " | independent diagnosis: " + verdict);
+                diagnosisInfo.setToolTipText(reason);
+                if (knownPoison) {
+                    poisonedId = id;
+                    updateWorkflowLabels();
+                    refreshLibrary(id, true);
+                    if (confirmRoute("Image " + id + " is stored as poisoned.\n" +
+                            "Independent diagnosis: " + verdict + "\n" + reason +
+                            "\n\nContinue to restoration?")) {
+                        tabs.setSelectedIndex(4);
+                    }
+                } else {
+                    routeVerdict(id, verdict);
+                }
             }
 
         } catch (Exception e) {
@@ -854,30 +881,13 @@ public final class MDIPDesktopGUI extends JFrame {
                 )
         );
 
-        addRow(
-                p,
-                action(
-                        "SAVE ONLY VERIFIED RECOVERY",
-                        false,
-                        () -> {
-
-                            int choice =
-                                    JOptionPane.showConfirmDialog(
-                                            this,
-                                            "Store a verified recovery " +
-                                                    "if the algorithm finds one?",
-                                            "Confirm",
-                                            JOptionPane.YES_NO_OPTION
-                                    );
-
-                            if (
-                                    choice == JOptionPane.YES_OPTION
-                            ) {
-                                restore(true);
-                            }
-                        }
-                )
-        );
+        saveRecoveryButton = action("SAVE ONLY VERIFIED RECOVERY", false, () -> {
+            if (confirmRoute("Save the verified recovery for image " + poisonedId + "?")) {
+                restore(true);
+            }
+        });
+        saveRecoveryButton.setEnabled(false);
+        addRow(p, saveRecoveryButton);
 
         addRow(
                 p,
@@ -1635,12 +1645,16 @@ public final class MDIPDesktopGUI extends JFrame {
                         // (per-image index + verification; failure is reported, not hidden).
                         indexOrWarn(created);
                         poisonedId = created;
+                        lastAttackId = created;
                     },
 
                     () -> {
                         showIndexWarning();
                         updateWorkflowLabels();
-                        showAttackResult(poisonedId);
+                        showAttackResult(lastAttackId);
+                        refreshLibrary(lastAttackId, true);
+                        tabs.setSelectedIndex(3);
+                        runDiagnosis(lastAttackId);
                     }
             );
 
@@ -1829,125 +1843,92 @@ public final class MDIPDesktopGUI extends JFrame {
     // RESTORE
     // =====================================================
 
-    private void restore(
-            boolean commit
-    ) {
-
-        if (poisonedId <= 0) {
-            alert(
-                    "Select a poisoned image first."
-            );
-            return;
+    private void updateSaveRecoveryButton() {
+        if (saveRecoveryButton == null) return;
+        boolean enabled = false;
+        if (!running && poisonedId > 0) {
+            try {
+                enabled = "flagged".equalsIgnoreCase(imageStatus(poisonedId)) ||
+                        (previewImageId == poisonedId && previewResult != null && previewResult.canSave());
+            } catch (Exception ignored) { }
         }
-
-        long id = poisonedId;
-
-        try {
-
-            if (
-                    !List.of("poisoned","flagged").contains(imageStatus(id).toLowerCase(Locale.ROOT))
-            ) {
-                throw new IllegalStateException(
-                        "Not a poisoned image."
-                );
-            }
-
-        } catch (Exception e) {
-            alert(describe(e));
-            return;
-        }
-
-        runJob(
-                commit
-                        ? "Save verified restoration"
-                        : "Preview eight filters",
-
-                () -> {
-                    if ("flagged".equalsIgnoreCase(imageStatus(id))) {
-                        MDIPDiagnosis.main(new String[]{"restore-external",Long.toString(id),commit?"commit":"preview"});
-                    } else MDIPAdaptiveRecovery.main(
-                            new String[]{
-                                    commit ? "commit" : "preview",
-                                    Long.toString(id)
-                            }
-                    );
-                    // Preview must not write a restored image or trigger indexing.
-                    if (commit) {
-                        indexMissingOrWarn();
-                    }
-                },
-
-                () -> {
-
-                    showIndexWarning();
-
-                    if (commit) {
-                        try {
-                            if ("flagged".equalsIgnoreCase(imageStatus(id))) {
-                                restoreInfo.setText("External restoration: inspect execution log and library; inferred class requires review.");
-                            } else showRestoreResult(id);
-                        } catch(Exception e) { restoreInfo.setText(describe(e)); }
-
-                    } else {
-                        restoreInfo.setText(
-                                "Preview complete. See RECOVERED " +
-                                        "or NOT_RECOVERED and the " +
-                                        "selected filter in the log above."
-                        );
-                    }
-                }
-        );
+        saveRecoveryButton.setEnabled(enabled);
     }
 
-    private void showRestoreResult(long poisonedImageId) {
-
-        try (
-                Connection db = connect();
-
-                PreparedStatement ps =
-                        db.prepareStatement(
-                                "SELECT verified_recovery, " +
-                                        "correct_confidence, " +
-                                        "wrong_confidence, " +
-                                        "filter_name, " +
-                                        "result_image_id " +
-                                        "FROM adaptive_restoration_runs " +
-                                        "WHERE poisoned_image_id=? " +
-                                        "ORDER BY id DESC LIMIT 1"
-                        )
-        ) {
-
-            ps.setLong(1, poisonedImageId);
-
-            try (ResultSet rs = ps.executeQuery()) {
-
-                if (!rs.next()) {
-                    restoreInfo.setText(
-                            "No verified recovery was found; " +
-                                    "nothing saved."
-                    );
-                    return;
-                }
-
-                boolean recovered = rs.getInt(1) == 1;
-
-                restoreInfo.setText(
-                        String.format(
-                                Locale.US,
-                                "%s | filter %s | correct %.1f%% | " +
-                                        "wrong %.1f%% | result image %d",
-                                recovered ? "RECOVERED" : "NOT RECOVERED",
-                                rs.getString(4),
-                                rs.getDouble(2) * 100,
-                                rs.getDouble(3) * 100,
-                                rs.getLong(5)
-                        )
-                );
+    private void restore(boolean commit) {
+        if (running) return;
+        long id = poisonedId;
+        if (id <= 0) { alert("Select a poisoned image first."); return; }
+        final boolean external;
+        try {
+            String status = imageStatus(id).toLowerCase(Locale.ROOT);
+            if (!List.of("poisoned", "flagged").contains(status)) {
+                throw new IllegalStateException("Not a poisoned image.");
             }
+            external = "flagged".equals(status);
+        } catch (Exception e) { alert(describe(e)); return; }
 
-        } catch (Exception e) {
-            restoreInfo.setText(describe(e));
+        final MDIPAdaptiveRecovery.Result previous = previewImageId == id ? previewResult : null;
+        if (commit && !external && (previous == null || !previous.canSave())) {
+            alert("No verified preview available. Nothing saved.");
+            updateSaveRecoveryButton();
+            return;
         }
+        previewResult = null;
+        previewImageId = -1;
+        updateSaveRecoveryButton();
+        final MDIPAdaptiveRecovery.Result[] outcome = new MDIPAdaptiveRecovery.Result[1];
+        runJob(commit ? "Save verified restoration" : "Preview eight filters", () -> {
+            if (external) {
+                MDIPDiagnosis.main(new String[]{"restore-external", Long.toString(id), commit ? "commit" : "preview"});
+            } else {
+                // Reuse the exact COMPLETE preview folder, not a new set of filters.
+                // The backend still re-evaluates the candidates and verifies the stored image.
+                String[] args = commit
+                        ? new String[]{"commit", Long.toString(id), previous.folder().toString()}
+                        : new String[]{"preview", Long.toString(id)};
+                outcome[0] = MDIPAdaptiveRecovery.run(args);
+            }
+            if (commit) indexMissingOrWarn();
+        }, () -> {
+            showIndexWarning();
+            if (external) {
+                restoreInfo.setText("External restoration: inspect execution log and library; inferred class requires review.");
+                updateSaveRecoveryButton();
+                return;
+            }
+            MDIPAdaptiveRecovery.Result r = outcome[0];
+            if (r == null) {
+                restoreInfo.setText("No recovery result. Inspect the log.");
+                updateSaveRecoveryButton();
+                return;
+            }
+            String details = String.format(Locale.US,
+                    "Image %d | %d/%d recovered | filter %s | original %.2f%% | wrong %.2f%%",
+                    id, r.recovered(), r.total(), r.filter(), r.correctConfidence()*100, r.wrongConfidence()*100);
+            if (!r.canSave()) {
+                restoreInfo.setText("NO RECOVERY - NOTHING SAVED. " + details);
+                updateSaveRecoveryButton();
+                alert("NO RECOVERY - NOTHING SAVED.\n" + details +
+                        "\nNo candidate passed the existing recovery rule.");
+            } else if (!commit) {
+                previewImageId = id;
+                previewResult = r;
+                restoreInfo.setText("VERIFIED CANDIDATE - READY TO SAVE. " + details);
+                updateSaveRecoveryButton();
+            } else if (r.savedImageId() > 0) {
+                String result = r.verified() ? "VERIFIED RECOVERY SAVED" : "UNVERIFIED RESTORATION - REVIEW REQUIRED";
+                restoreInfo.setText(result + " | result image " + r.savedImageId() + " | " + details);
+                refreshLibrary(r.savedImageId(), true);
+                updateSaveRecoveryButton();
+                alert(result + "\nLibrary image ID: " + r.savedImageId());
+                tabs.setSelectedIndex(5);
+            } else {
+                restoreInfo.setText("NOT SAVED. " + details);
+                updateSaveRecoveryButton();
+                alert("No image saved.");
+            }
+        });
     }
 
     // =====================================================
@@ -2462,6 +2443,11 @@ public final class MDIPDesktopGUI extends JFrame {
     }
 
     private void updateWorkflowLabels() {
+        if (previewImageId != poisonedId) {
+            previewImageId = -1;
+            previewResult = null;
+        }
+        updateSaveRecoveryButton();
 
         sourceInfo.setText(
                 "Clean source: " +
@@ -3689,6 +3675,7 @@ public final class MDIPDesktopGUI extends JFrame {
             b.setEnabled(!busy);
         }
 
+        updateSaveRecoveryButton();
         progressBar.setVisible(busy);
         progressBar.setIndeterminate(busy);
     }
