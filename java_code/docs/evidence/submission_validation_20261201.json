@@ -1,0 +1,187 @@
+{
+  "tool": "validate_submission",
+  "mode": "software-package",
+  "generated_utc": "2026-12-01T18:57:21.571513+00:00",
+  "overall": "PASS",
+  "counts": {
+    "PASS": 35
+  },
+  "exit_code": 0,
+  "items": [
+    {
+      "check": "directory java_code/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "directory python_code/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "directory images/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "top level contains only java_code/, python_code/, images/, report.pdf, 45sec_video.mp4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "java_code/ contains the Java implementation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "python_code/ contains the Python implementation (model downloaded at setup)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "setup scripts obtain the pretrained model",
+      "status": "PASS",
+      "detail": "Source inspection; successful network installation requires execution"
+    },
+    {
+      "check": "archived export manifest present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "images/bear_0.91.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/bear_0.91_to_dog_0.99_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/bear_dog_bear_0.85_median5x5.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/car_0.92.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/car_0.92_to_bird_0.95_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/car_bird_car_0.49_median7x7.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/cat_0.87.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/cat_0.87_to_teddy-bear_1.00_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/cat_teddy-bear_cat_0.93_gaussian5x5sigma1p2.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/dog_0.80.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/dog_0.80_to_bird_1.00_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/dog_0.93.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/dog_0.93_to_cat_0.90_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/dog_bird_dog_0.82_median5x5.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/dog_cat_dog_0.59_median5x5.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/giraffe_0.85.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/giraffe_0.85_to_cat_1.00_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/giraffe_cat_giraffe_0.77_median7x7.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/person_0.92.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/person_0.92_to_umbrella_1.00_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/person_umbrella_person_0.92_gaussian5x5sigma1p2.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/zebra_0.93.png",
+      "status": "PASS",
+      "detail": "ORIGINAL, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/zebra_0.93_to_cat_1.00_yolov8n_ifgsm.png",
+      "status": "PASS",
+      "detail": "ATTACKED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "images/zebra_cat_zebra_0.92_bilateral5x5.png",
+      "status": "PASS",
+      "detail": "REPAIRED, PNG, SHA-256/provenance OK (archived export manifest)"
+    },
+    {
+      "check": "all archived submission files present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "no duplicate image content under different names",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "submission covers original, attacked and repaired images",
+      "status": "PASS",
+      "detail": "original=8, attacked=8, repaired=8"
+    }
+  ]
+}
