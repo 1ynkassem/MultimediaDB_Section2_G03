@@ -13,12 +13,13 @@ Tick each box. Steps marked **(manual)** cannot be verified by the automated scr
 
 ## B. Your own experiments (authorised photos only)
 - [ ] Upload clear photos of at least 3 classes, ≥ 5 per class; confirm every label in the Library.
-- [ ] **(manual)** T44: Tab 1 file chooser — choose a photo, cancel once (no record created), choose again.
-- [ ] **(manual)** T45: Tab 3 — type a target, FIND ELIGIBLE TARGET REFERENCES, choose one, RUN; answer *No*
+- [x] **(manual)** T44: Tab 1 file chooser — choose a photo, cancel once (no record created), choose again.
+- [x] **(manual)** T45: Tab 3 — type a target, FIND ELIGIBLE TARGET REFERENCES, choose one, RUN; answer *No*
       once (nothing created), then *Yes*. Check the result line (outcome, actual label, L∞, PSNR, SSIM).
 - [ ] Repeat attacks until you have several TARGETED_SUCCESS results (unsuccessful ones stay recorded).
-- [ ] **(manual)** T46: Tab 5 — restore a verified attack, save the selected restoration, check
+- [x] **(manual)** T46: Tab 5 — restore a verified attack, save the selected restoration, check
       Library ▸ SHOW ATTACK & FILTER LOGS for the new image (run ID, filter, verified recovery).
+      Done 2026-12-03 on test images 25–27 (not exported); observations in `GUI_ACCEPTANCE.csv` (G01–G41).
 - [ ] Diagnose an external suspicious image (Tab 4) and, if FLAGGED, restore it (suspected restoration).
 - [ ] `python python_code/attack/run_comparison_batch.py --pairs pairs.csv --register` (≥ 10 pairs) for the
       report's attack comparison table.

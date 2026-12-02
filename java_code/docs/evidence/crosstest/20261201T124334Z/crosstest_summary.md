@@ -8,6 +8,9 @@
 | Claude | clean | 0 | 2/2 | 0/2 | 0/2 | 0/2 | 0/2 |
 | Claude | poisoned | 2 | 2/2 | 0/2 | 0/2 | 0/2 | 0/2 |
 | Claude | poisoned | 8 | 2/2 | 0/2 | 0/2 | 0/2 | 2/2 |
+| Gemini | clean | 0 | 2/2 | 0/2 | 0/2 | 0/2 | 0/2 |
+| Gemini | poisoned | 2 | 2/2 | 0/2 | 0/2 | 0/2 | 0/2 |
+| Gemini | poisoned | 8 | 2/2 | 0/2 | 0/2 | 0/2 | 1/2 |
 
 YOLOv8n (the attacked model) named the intended target on 4/4 poisoned images.
 Missing answers: 0.
