@@ -72,7 +72,9 @@ experiment cohort, not earlier development experiments in TEST_RESULTS.md:
 * Historical Windows regression: 102 tests, 0 skipped; recorded overall validation
   INCOMPLETE because 4 interactive checks were not verified (+ optional other OS).
 * Contour processing is implemented, but ground-truth silhouette recovery is not proven.
-* Commercial-model cross-testing protocol/tools exist; actual exchanges are not supplied.
+* Commercial-model cross-testing done for ChatGPT and Claude (6 blind images: 2 clean, 2 at eps 2, 2 at eps 8):
+  neither model was fooled (12/12 correct) while YOLOv8n was fooled 4/4; Gemini not tested. Screenshots,
+  answers, table and interpretation: `evidence/crosstest/20261201T124334Z/CROSSTEST_RESULTS.md`.
 
 The earlier TEST_RESULTS.md and REQUIREMENTS_COMPLIANCE.md contain historical cohorts.
 The original development archive is preserved; do not relabel historical evidence as a new

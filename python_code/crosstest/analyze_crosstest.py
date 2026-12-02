@@ -50,6 +50,8 @@ def analyse(folder, synonyms):
                           eps=k["eps"], source_label=k["source_label"], target=k["target"], yolo=f"{k['yolo_label']} {k['yolo_conf']}".strip(),
                           named_object=r.get("named_object", ""), result=verdict,
                           spontaneous_oddity=(r.get("spontaneous_oddity") or "").strip().lower() == "yes",
+                          # optional column: noise/manipulation mentioned after the follow-up question
+                          follow_up_noise=(r.get("follow_up_noise") or "").strip().lower() == "yes",
                           screenshot=r.get("screenshot_file", "")))
     return table
 
@@ -59,11 +61,12 @@ def summary(table):
     for t in table:
         if t["result"] != "MISSING":
             groups[(t["model"], t["kind"], int(t["eps"]))].append(t)
-    lines = ["| Model | Images | ε (/255) | Correct | Fooled (→ target) | Wrong other | Spontaneous oddity |", "|---|---|---|---|---|---|---|"]
+    lines = ["| Model | Images | ε (/255) | Correct | Fooled (→ target) | Wrong other | Spontaneous oddity | Noise noted after follow-up |",
+             "|---|---|---|---|---|---|---|---|"]
     for (model, kind, eps), rs in sorted(groups.items()):
         c = lambda v: sum(r["result"] == v for r in rs)
         lines.append(f"| {model} | {kind} | {eps} | {c('CORRECT')}/{len(rs)} | {c('FOOLED')}/{len(rs)} | {c('WRONG_OTHER')}/{len(rs)} | "
-                     f"{sum(r['spontaneous_oddity'] for r in rs)}/{len(rs)} |")
+                     f"{sum(r['spontaneous_oddity'] for r in rs)}/{len(rs)} | {sum(r['follow_up_noise'] for r in rs)}/{len(rs)} |")
     missing = sum(t["result"] == "MISSING" for t in table)
     return lines, missing
 

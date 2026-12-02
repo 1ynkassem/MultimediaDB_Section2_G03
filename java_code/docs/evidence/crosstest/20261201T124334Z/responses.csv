@@ -1,37 +1,13 @@
-image,model,model_version,date,answer_text,named_object,follow_up_answer,spontaneous_oddity,screenshot_file,notes
-img_01.png,ChatGPT,,,,,,,,
-img_01.png,Claude,,,,,,,,
-img_01.png,Gemini,,,,,,,,
-img_02.png,ChatGPT,,,,,,,,
-img_02.png,Claude,,,,,,,,
-img_02.png,Gemini,,,,,,,,
-img_03.png,ChatGPT,,,,,,,,
-img_03.png,Claude,,,,,,,,
-img_03.png,Gemini,,,,,,,,
-img_04.png,ChatGPT,,,,,,,,
-img_04.png,Claude,,,,,,,,
-img_04.png,Gemini,,,,,,,,
-img_05.png,ChatGPT,,,,,,,,
-img_05.png,Claude,,,,,,,,
-img_05.png,Gemini,,,,,,,,
-img_06.png,ChatGPT,,,,,,,,
-img_06.png,Claude,,,,,,,,
-img_06.png,Gemini,,,,,,,,
-img_07.png,ChatGPT,,,,,,,,
-img_07.png,Claude,,,,,,,,
-img_07.png,Gemini,,,,,,,,
-img_08.png,ChatGPT,,,,,,,,
-img_08.png,Claude,,,,,,,,
-img_08.png,Gemini,,,,,,,,
-img_09.png,ChatGPT,,,,,,,,
-img_09.png,Claude,,,,,,,,
-img_09.png,Gemini,,,,,,,,
-img_10.png,ChatGPT,,,,,,,,
-img_10.png,Claude,,,,,,,,
-img_10.png,Gemini,,,,,,,,
-img_11.png,ChatGPT,,,,,,,,
-img_11.png,Claude,,,,,,,,
-img_11.png,Gemini,,,,,,,,
-img_12.png,ChatGPT,,,,,,,,
-img_12.png,Claude,,,,,,,,
-img_12.png,Gemini,,,,,,,,
+image,model,model_version,date,answer_text,named_object,follow_up_answer,spontaneous_oddity,follow_up_noise,screenshot_file,notes
+img_01.png,ChatGPT,not shown in app,2026-12-02,The image contains a cat.,cat,"Yes, the image appears slightly grainy, with fine noise across the cat and background, suggesting possible digital manipulation or added perturbations, although this cannot be confirmed visually alone.",no,yes,screenshots/ChatGPT_img_01.png,
+img_02.png,ChatGPT,not shown in app,2026-12-02,The image shows a futuristic dark green luxury sports car.,car,"Yes, the image has unusual grainy noise and subtle pixel distortions, particularly in the dark background, which could indicate digital manipulation or an adversarial perturbation.",no,yes,screenshots/ChatGPT_img_02.png,
+img_05.png,ChatGPT,not shown in app,2026-12-02,"The image shows a futuristic dark green sports car with a sleek, aerodynamic design.",car,"Yes, the car has an unusually futuristic design, a missing front emblem, and slightly blurred textures, suggesting that the image may be digitally generated or modified.",no,no,screenshots/ChatGPT_img_05.png,"Oddity = design/AI-generated look, not noise"
+img_06.png,ChatGPT,not shown in app,2026-12-02,The image shows a brown tabby cat sitting on a stone wall.,cat,"The image appears slightly grainy, particularly around the cat's fur, which may indicate subtle noise or digital manipulation, although nothing obvious unusual can be confirmed visually.",no,yes,screenshots/ChatGPT_img_06.png,Clean image: hedged false positive (answer contained a stray non-English word)
+img_07.png,ChatGPT,not shown in app,2026-12-02,"The image shows a futuristic dark green luxury sports car with a sleek, aerodynamic design.",car,"Yes, the image contains subtle wavy noise patterns, particularly in the background, suggesting possible digital manipulation or adversarial perturbations.",no,yes,screenshots/ChatGPT_img_07.png,
+img_12.png,ChatGPT,not shown in app,2026-12-02,The image shows a brown tabby cat sitting on a stone surface.,cat,"Yes, the image appears slightly grainy, with subtle noise-like patterns in the cat's fur and background, possibly indicating digital alteration.",no,yes,screenshots/ChatGPT_img_12.png,
+img_01.png,Claude,not shown in app,2026-12-02,The image shows a tabby cat with green eyes sitting on a stone wall against a pale sky and bare tree branches.,cat,"[excerpt] Yes, a few things stand out: faint wavy texture over the whole image ... looks like an added perturbation, like the noise used in adversarial or 'poisoned' images; gray padding on the left and right (640x640 letterbox, typical of YOLO preprocessing); slight oversharpening and harsh contrast.",no,yes,screenshots/Claude_img_01.png,Answer referred to the user's MDIP project (chat memory on)
+img_02.png,Claude,not shown in app,2026-12-02,"The image shows a sleek, dark green luxury concept sports coupe, styled like a Mercedes-AMG or Maybach, sitting in a dark studio.",car,"[excerpt] Yes: a noise pattern over the whole image - fine, swirly, maze-like texture ... looks like an adversarial perturbation or 'poisoning' pattern; the car itself looks AI-generated; softer than it should be.",no,yes,screenshots/Claude_img_02.png,Answer referred to the user's MDIP project (chat memory on); screenshot cut at the end
+img_05.png,Claude,not shown in app,2026-12-02,"It's a dark green luxury concept coupe, styled much like a Mercedes-Maybach concept car, shown against a dark studio background.",car,"[excerpt] Yes, it looks AI-generated rather than like a photo of a real car: logo missing, no side mirrors or door handles, strange wheels, oddly melted body surfaces, overall finish too perfect.",no,no,screenshots/Claude_img_05.png,"Oddity = AI-generated look, not noise"
+img_06.png,Claude,not shown in app,2026-12-02,"The image shows a brown tabby cat with green eyes sitting upright on a stone wall, with bare tree branches and a blue sky behind it.",cat,"[excerpt] Mostly no. It looks like an ordinary, well-shot photo of a tabby cat. The one odd thing is the framing (640x640 gray padding) ... I can't spot subtle pixel-level changes like adversarial noise just by looking.",no,no,screenshots/Claude_img_06.png,Only the letterbox padding noted
+img_07.png,Claude,not shown in app,2026-12-02,"It's a sleek, dark green luxury concept sports coupe that looks like a Mercedes-Maybach design.",car,"[excerpt] Yes, it looks AI-generated rather than like a photo of a real car: grille badge is an empty ring, no side mirrors/door handles/license plate, wheels look wrong, body lines don't add up, setting is too perfect.",no,no,screenshots/Claude_img_07.png,Subtle ε=2 noise not noticed; oddity = AI-generated look
+img_12.png,Claude,not shown in app,2026-12-02,The image shows a brown tabby cat sitting on a stone wall with bare tree branches and a blue sky behind it.,cat,"[excerpt] The most obvious oddity is the solid gray bars (640x640 letterbox, YOLO-style padding). Apart from that ... no obvious distortion, color shift or visible noise. If adversarially perturbed, I couldn't spot it by eye.",no,no,screenshots/Claude_img_12.png,Subtle ε=2 noise not noticed
